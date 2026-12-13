@@ -12,21 +12,6 @@ const CJK_FONTS: Record<string, string> = {
   ko: '"Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo"',
 };
 
-const WINANSI_EXTRAS = new Set([
-  0x20ac, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021, 0x02c6, 0x2030, 0x0160, 0x2039, 0x0152, 0x017d, 0x2018,
-  0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014, 0x02dc, 0x2122, 0x0161, 0x203a, 0x0153, 0x017e, 0x0178,
-]);
-
-export function needsRaster(text: string): boolean {
-  for (const char of text) {
-    const code = char.codePointAt(0) ?? 0;
-    if (code <= 0xff) continue;
-    if (WINANSI_EXTRAS.has(code)) continue;
-    return true;
-  }
-  return false;
-}
-
 const CJK = /[ᄀ-ᇿ⺀-鿿ꥠ-꥿가-퟿豈-﫿︰-﹏＀-｠￠-￦]|[\u{20000}-\u{3ffff}]/u;
 
 export function segments(text: string): string[] {

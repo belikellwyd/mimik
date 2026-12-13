@@ -5,6 +5,7 @@ import es from '@mimik/locales/es.yml';
 import fr from '@mimik/locales/fr.yml';
 import ja from '@mimik/locales/ja.yml';
 import ko from '@mimik/locales/ko.yml';
+import lv from '@mimik/locales/lv.yml';
 import ptBR from '@mimik/locales/pt-BR.yml';
 import ru from '@mimik/locales/ru.yml';
 import zhCN from '@mimik/locales/zh-CN.yml';
@@ -16,6 +17,7 @@ export const APP_MESSAGES: Record<AppLocale, Messages> = {
   de: de as Messages,
   es: es as Messages,
   fr: fr as Messages,
+  lv: lv as Messages,
   'pt-BR': ptBR as Messages,
   'zh-CN': zhCN as Messages,
   ru: ru as Messages,

@@ -105,6 +105,30 @@ const EXAMPLES: Record<AILanguageCode, PromptExamples> = {
       'Festlegen, welche Slack-Kanäle Desktop-Benachrichtigungen senden, und einen Bitte-nicht-stören-Zeitplan einrichten.',
     ],
   },
+  lv: {
+    steps: [
+      'Noklikšķiniet uz pogas Submit',
+      'Ievadiet e-pasta adresi laukā Email',
+      'Atlasiet "Admin" nolaižamajā sarakstā Role',
+      'Atveriet lapu Settings',
+    ],
+    titles: [
+      'Pārskatiet web-app Pull Request pieprasījumus',
+      'Konfigurējiet Slack paziņojumus',
+      'Iesniedziet izdevumu pārskatu Workday',
+      'Izveidojiet repozitoriju GitHub organizācijā',
+    ],
+    screenSteps: [
+      'Noklikšķiniet uz "Downloads" failu pārlūkā',
+      'Atlasiet "Dark" sarakstā Theme',
+      'Ievadiet "Quarterly report" kā faila nosaukumu',
+      'Nospiediet Ctrl+S, lai saglabātu dokumentu',
+    ],
+    descriptions: [
+      'Atiestatiet bloķēta lietotāja paroli Okta administrēšanas panelī. IT atbalsta darbiniekiem.',
+      'Konfigurējiet Slack kanālus, kas sūta darbvirsmas paziņojumus, un iestatiet netraucēšanas grafiku.',
+    ],
+  },
   'pt-BR': {
     steps: [
       'Clicar no botão Submit',

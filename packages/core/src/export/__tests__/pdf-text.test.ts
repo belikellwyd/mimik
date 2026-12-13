@@ -1,33 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boxFrom, layout, needsRaster, rasterFonts, segments, wrap } from '@/core/export/pdf-text';
-
-describe('needsRaster', () => {
-  it('leaves latin text on the vector path', () => {
-    expect(needsRaster('Click the Submit button')).toBe(false);
-  });
-
-  it('leaves accented latin on the vector path', () => {
-    expect(needsRaster('Créer un café — naïve')).toBe(false);
-  });
-
-  it('leaves winansi punctuation on the vector path', () => {
-    expect(needsRaster('“quoted” • dash – ellipsis… €99 ™')).toBe(false);
-  });
-
-  it('rasterises chinese', () => {
-    expect(needsRaster('点击开始录制')).toBe(true);
-  });
-
-  it('rasterises cyrillic, greek, japanese, korean, arabic and thai', () => {
-    for (const text of ['Привет', 'Καλημέρα', 'こんにちは', '안녕하세요', 'مرحبا', 'สวัสดี']) {
-      expect(needsRaster(text)).toBe(true);
-    }
-  });
-
-  it('rasterises latin mixed with a single non-latin character', () => {
-    expect(needsRaster('Open 设置 page')).toBe(true);
-  });
-});
+import { boxFrom, layout, rasterFonts, segments, wrap } from '@/core/export/pdf-text';
 
 describe('segments', () => {
   it('keeps latin words whole and splits cjk per character', () => {

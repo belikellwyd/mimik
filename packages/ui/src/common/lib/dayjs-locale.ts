@@ -4,6 +4,7 @@ import 'dayjs/locale/es';
 import 'dayjs/locale/pt-br';
 import 'dayjs/locale/fr';
 import 'dayjs/locale/de';
+import 'dayjs/locale/lv';
 import 'dayjs/locale/zh-cn';
 import 'dayjs/locale/ru';
 import 'dayjs/locale/ja';
@@ -19,6 +20,7 @@ const DAYJS_LOCALE_MAP: Record<string, string> = {
   pt: 'pt-br',
   fr: 'fr',
   de: 'de',
+  lv: 'lv',
   'zh-CN': 'zh-cn',
   zh: 'zh-cn',
   ru: 'ru',

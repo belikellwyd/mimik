@@ -1,0 +1,911 @@
+meta:
+  locale: lv
+
+app:
+  name: Mimik
+  store_title: "Mimik: Soli pa solim veidotas pamācības un instrukcijas"
+  description: "RIerakstiet jebkuru darbību secību pārlūkprogrammā un izveidojiet pamācību soli pa solim. Rediģējiet, pievienojiet balss komentārus un eksportējiet video, PDF vai DOCX formātā. Lokāla datu glabāšana un atvērtais pirmkods."
+
+common:
+  loading: Notiek ielāde…
+  cancel: Atcelt
+  save: Saglabāt
+  delete: Dzēst
+  back: Atpakaļ
+  continue: Turpināt
+  skip: Izlaist
+  export: Eksportēt
+  close: Aizvērt
+  undo: Atsaukt
+  star: Pievienot izlasei
+  unstar: Noņemt no izlases
+  restore: Atjaunot
+  updated: "Atjaunināts uz versiju $1"
+  whatsNew: Skatīt jaunumus
+
+sidepanel:
+  connected: Savienots
+  connecting: Savienošana…
+  heroTitle: Ko vēlaties ierakstīt?
+  heroSubtitle: Automātiski ierakstiet jebkuru darbību secību
+  searchPlaceholder: Meklēt pamācības…
+  recentLabel: Nesenās pamācības
+  notRecordable: Atveriet tīmekļa vietni, lai sāktu ierakstīšanu
+
+library:
+  noGuidesTitle: Vēl nav pamācību
+  noGuidesSub: Sāciet ierakstu, lai izveidotu savu pirmo pamācību
+  noStarredTitle: Izlase ir tukša
+  noStarredSub: Pievienojiet pamācības izlasei, lai tās būtu vieglāk atrast
+  trashEmptyTitle: Atkritne ir tukša
+  trashEmptySub: Viss kārtībā!
+  noMatchingGuides: Nekas nav atrasts
+  moveToTrash: Pārvietot uz atkritni
+  deletePermanently: Dzēst pavisam
+  openInFullView: Atvērt pilnā skatā
+  openDashboard: "Atvērt vadības paneli"
+  openDashboardHint: "Šeit varat apskatīt, importēt un eksportēt pamācības"
+  duplicate: Dublēt
+  copyOfTitle: "$1 kopija"
+  duplicateFailed: Neizdevās izveidot pamācības kopiju
+  collapseSidebar: Sakļaut sānjoslu
+  expandSidebar: Izvērst sānjoslu
+  allGuides: "Visas pamācības"
+  starred: Izlase
+  trash: Atkritne
+  searchPlaceholder: Meklēt pamācības…
+
+guideme:
+  live: Tiešraidē
+  roadblock: "Šo soli lapā nevar atrast. Veiciet to patstāvīgi, lai turpinātu."
+  manualStep: "Rediģētos soļus nevar noteikt automātiski. Kad solis ir izpildīts, nospiediet «Tālāk»."
+  stepOf: "$1. solis no $2"
+  noDescription: Nav apraksta
+  prev: Iepriekšējais
+  next: Tālāk
+  finish: "Pabeigt"
+  exitTitle: Vai vēlaties iziet?
+  exitMessage: "Pamācība un tās norādes lapā tiks aizvērtas."
+  stay: Palikt
+  exit: Iziet
+  guideNotFound: Pamācība nav atrasta
+
+guidemeCompletion:
+  title: "Lieliski paveikts!"
+  stepsCompleted: "Izpildīts $1 solis."
+  stepsCompletedPlural: "Izpildīti visi $1 soļi."
+  allDone: "Viss paveikts"
+  runAgain: "Atkārtot pamācību"
+
+recording:
+  capturePaused: Ieraksts apturēts
+  capturePausedBlur: Aizmiglošanas režīms · ieraksts apturēts
+  pauseCapture: Apturēt ierakstu
+  resumeCapture: Turpināt ierakstu
+  recording: "Ieraksts \xB7 $1 solis"
+  recordingPlural: "Ieraksts \xB7 $1 soļi"
+  readyTitle: "Gatavs ierakstam"
+  readySub: Noklikšķiniet lapā, lai sāktu ierakstu
+  finishRecording: "Pabeigt ierakstu"
+  finish: Pabeigt
+  smartBlur: "Viedā aizmiglošana"
+  discard: Atmest
+  deleteStep: Dzēst soli
+  justNow: Tikko
+  secondsAgo: "Pirms $1 sek."
+  minutesAgo: "Pirms $1 min."
+
+settings:
+  cardKeyboard: "Rakstīšana un taustiņi"
+  cardKeyboardHint: "Ko pamācībā ierakstīt no tastatūras."
+  shortcutsHint: "Darbojas jebkurā atvērtajā tīmekļa lapā."
+  shortcutsChange: "Mainīt pārlūkprogrammā"
+  shortcutRecordHint: "Sāk ierakstu pašreizējā cilnē."
+  shortcutPauseHint: "Darbojas ieraksta laikā."
+  shortcutCaptureHint: "Saglabā ekrānuzņēmumu kā soli bez klikšķa, piemēram, ja ir atvērta izvēlne."
+  shortcutNotSet: "Nav iestatīts"
+  shortcutsChangeNote: "Īsinājumtaustiņus var mainīt pārlūkprogrammas iestatījumos."
+  recordKeys: "Ierakstīt īsinājumtaustiņus un īpašos taustiņus"
+  recordKeysHint: "Ctrl+S, Enter un citi taustiņi tiek saglabāti kā atsevišķi soļi."
+  recordTyping: "Ierakstīt ievadīto tekstu"
+  recordTypingHint: "Viss vienā laukā ievadītais teksts tiek saglabāts kā viens solis."
+  microphoneAccess: "Piekļuve mikrofonam"
+  microphoneAccessAsk: "Pirms Mimik varēs izmantot mikrofonu, pārlūkprogramma vienreiz lūgs atļauju."
+  microphoneAccessAllow: "Atļaut"
+  title: Iestatījumi
+  aiDescriptions: "Soļu apraksti"
+  aiDescriptionsHint: "Mimik izmanto jūsu izvēlēto MI pakalpojumu, lai aprakstītu soļus un piešķirtu pamācībai nosaukumu."
+  aiUseFor: "Izmantot MI"
+  aiForSteps: "Soļu aprakstiem"
+  aiForStepsHint: "Teksts zem katra ekrānuzņēmuma."
+  aiForGuide: "Pamācības nosaukumam un kopsavilkumam"
+  aiForGuideHint: "Tiek izveidoti pēc ieraksta pabeigšanas."
+  aiUnusedNote: "Soļiem paliks vienkārši nosaukumi, bet pamācība tiks nosaukta pēc vietnes vai lietotnes. Balss komentāriem un video ierunāšanai joprojām tiks izmantota jūsu API atslēga."
+  provider: Pakalpojuma sniedzējs
+  model: Modelis
+  modelCustom: Pielāgots modelis
+  baseUrl: Servera adrese
+  ownServerHintOpenai: "Darbojas ar Ollama, LM Studio, vLLM vai jebkuru ar OpenAI saderīgu serveri."
+  ownServerHintAnthropic: "Darbojas ar LiteLLM starpniekserveri vai jebkuru ar Anthropic saderīgu serveri."
+  apiKey: "API atslēga"
+  showKey: Rādīt atslēgu
+  hideKey: Paslēpt atslēgu
+  clearKey: Noņemt atslēgu
+  aiLanguage: "Aprakstu valoda"
+  aiAdvanced: "Papildu iestatījumi"
+  aiAdvancedHint: "Apskatiet un mainiet uzvednes, ko nosūta Mimik."
+  aiPromptsTitle: "MI uzvednes"
+  aiPromptsHint: "Mainiet Mimik norādījumus mākslīgajam intelektam vai pievienojiet savus."
+  aiPromptLabel: "Mimik uzvedne"
+  aiPromptDefault: "Noklusējuma"
+  aiPromptEdited: "Rediģēta"
+  aiPromptReset: "Atiestatīt uzvedni"
+  aiInstructionsLabel: "Jūsu norādījumi"
+  aiInstructionsPlaceholder: "Piemēram, rakstiet otrajā personā. Produkta nosaukums ir \"Acme\"."
+  aiCustomised: "Pielāgots"
+  aiReset: "Atiestatīt"
+  aiResetConfirmTitle: "Atiestatīt \"$1\"?"
+  aiResetConfirmMessage: "Jūsu rediģētā uzvedne un norādījumi šajā sadaļā tiks dzēsti. Šo darbību nevar atsaukt."
+  aiExamplesSwitched: "Piemēru valoda mainīta uz $1"
+  apiKeys: "API atslēgas"
+  aiSection: "MI"
+  ownServer: "Savs serveris"
+  optional: "Nav obligāti"
+  serverSpeaks: "Saderīgs ar"
+  serverHeaders: "HTTP galvenes"
+  headerName: "Galvenes nosaukums"
+  headerValue: "Vērtība"
+  addHeader: "Pievienot galveni"
+  removeHeader: "Noņemt galveni"
+  protocolOpenai: "OpenAI"
+  protocolAnthropic: "Anthropic"
+  noServer: "Servera adrese vēl nav norādīta."
+  voiceServerNeedsOpenai: "Balss komentāriem nepieciešams ar OpenAI saderīgs serveris."
+  transcriptionModel: "Runas atpazīšanas modelis"
+  noKeyFor: "Vēl nav $1 API atslēgas."
+  addOneInKeys: "Pievienojiet to API atslēgu sadaļā."
+  addKey: "Pievienot atslēgu"
+  noKey: "Nav atslēgas"
+  voiceover: "Video ierunāšana"
+  voiceoverHint: "Mimik skaļi nolasa katra soļa aprakstu eksportētajā video."
+  voiceoverServerNeedsOpenai: "Video ierunāšanai nepieciešams ar OpenAI saderīgs serveris."
+  voiceSample: "Izmēģināt balsi"
+  voiceSampleStop: "Apturēt"
+  voiceSampleLoading: "Balss parauga izveide…"
+  voiceSampleText: "Šādi skanēs jūsu ierunātās pamācības."
+  voiceSampleFailed: "Neizdevās izmēģināt balsi: $1"
+  voiceSampleUnreadable: "Mimik nevar atskaņot saņemto audio."
+  voiceSampleCheckVoice: "Serveris nenorādīja kļūdas iemeslu. Pārbaudiet, vai izvēlētais modelis piedāvā balsi ar šādu nosaukumu."
+  voice: "Balss"
+  voiceNarrationHint: "Stāstiet par savām darbībām, un Mimik pēc jūsu teiktā izveidos soļu aprakstus."
+  voiceNarration: "Balss komentāri"
+  aiNoKey: "Bez API atslēgas soļiem tiek veidoti vienkārši apraksti pēc noteiktiem šabloniem."
+  microphone: Mikrofons
+  microphoneDefault: Sistēmas noklusējuma mikrofons
+  microphoneNeedsAccess: Atļaujiet piekļuvi mikrofonam, lai redzētu ierīču nosaukumus.
+  microphoneGrantAccess: Atļaut piekļuvi mikrofonam
+  microphoneNone: "Mikrofons nav atrasts. Pievienojiet mikrofonu, lai tas parādītos šeit."
+  microphoneUnavailable: Mikrofons nav pieejams
+  microphoneMissing: "Izvēlētais mikrofons nav pievienots. Tiek izmantots sistēmas noklusējuma mikrofons."
+  microphoneTest: Pārbaudīt mikrofonu
+  microphoneStatusAllowed: Atļauta
+  microphoneStatusBlocked: Bloķēta
+  microphoneStatusPending: Vēl nav atļauta
+  microphoneBlocked: "Piekļuve mikrofonam ir bloķēta. Noklikšķiniet uz ikonas pa kreisi no adreses joslas un atļaujiet piekļuvi mikrofonam."
+  microphoneUnblockHow: Kā atbloķēt mikrofonu?
+  microphoneTestStop: Beigt pārbaudi
+  microphoneTestFailed: "Neizdevās izmantot šo mikrofonu. Izmēģiniet citu."
+  targetColor: "Klikšķa izcēluma krāsa"
+  brandColor: "Zīmola krāsa"
+  targetColorHint: "Kontūras krāsa ap elementu, uz kura noklikšķinājāt."
+  brandColorHint: "Akcentu krāsa eksportētajās pamācībās."
+  branding: "Eksporta noformējums"
+  logoAndFooter: "Logotips un kājene"
+  logoAndFooterHint: "Tiek rādīti katrā eksportētajā pamācībā."
+  brandLogo: "Logotips"
+  uploadLogo: "Augšupielādēt logotipu"
+  replaceLogo: "Aizstāt"
+  removeLogo: "Noņemt logotipu"
+  footerLine: "Kājenes teksts"
+  footerLinePlaceholder: "Piemēram, Konfidenciāli · Tikai iekšējai lietošanai"
+  footerPresetConfidential: "Konfidenciāli · Tikai iekšējai lietošanai"
+  footerPresetNoDistribute: "Neizplatīt"
+  attribution: 'Rādīt "Izveidots ar Mimik"'
+  saveSettings: "Saglabāt iestatījumus"
+  saved: Saglabāts
+  validatingKey: "Atslēgas pārbaude\u2026"
+  keyValid: API atslēga ir derīga.
+  keyChecking: "Pārbaude…"
+  keyVerified: "Derīga"
+  keyRejected: "Noraidīta"
+  keyOffline: "Nav sasniedzams"
+  keyCheckModel: "Pārbaudīt modeli"
+  keyInvalid: "Pakalpojuma sniedzējs noraidīja šo atslēgu. Pārbaudiet to un mēģiniet vēlreiz."
+  keyModelRequired: Pirms atslēgas pārbaudes izvēlieties modeli.
+  keyModelInvalid: Izvēlētais modelis pie šī pakalpojuma sniedzēja nav pieejams.
+  checkKey: Pārbaudīt atslēgu
+  keyCannotSpend: "Šai atslēgai nav pieejamu līdzekļu. Darbosies tikai bezmaksas modeļi."
+  keyUnreachable: "Neizdevās izveidot savienojumu ar pakalpojuma sniedzēju. Pārbaudiet interneta savienojumu."
+  modelsFound: "Pieejamie modeļi: $1"
+  smartBlur: "Viedā aizmiglošana"
+  version: "Versija $1"
+  reportBug: "Ziņot par kļūdu"
+  machineTranslated: "Šī valoda ir tulkota ar MI palīdzību, tāpēc dažviet tulkojums var būt neprecīzs. Pamanījāt kļūdu? Iesniedziet labojumu GitHub."
+  fixTranslation: "Labot tulkojumu"
+  languageBeta: "Beta"
+  aboutSection: "Par lietotni"
+  appearance: "Izskats"
+  appearanceHint: "Gaišs, tumšs vai atbilstoši sistēmas iestatījumiem."
+  recordingControls: "Ieraksta vadība"
+  recordingControlsHint: "Izvēlieties, kur ieraksta laikā rādīt vadības pogas un pēdējo soli. Peldošais panelis ļauj saglabāt pilnu lapas platumu."
+  recordingInPanel: "Sānjoslā"
+  recordingInCard: "Peldošajā panelī"
+  themeSystem: "Sistēmas"
+  themeLight: "Gaišs"
+  themeDark: "Tumšs"
+  starCtaTitle: "Patīk Mimik?"
+  starCtaMessage: "Zvaigznīte GitHub palīdz citiem atrast Mimik."
+  starOnGithub: Atbalstīt ar zvaigznīti GitHub
+
+blurPresets:
+  email: E-pasts
+  phoneNumbers: "Tālruņa numuri"
+  ssn: SSN
+  creditCard: "Maksājumu kartes numurs"
+  ipAddress: "IP adrese"
+  macAddress: "MAC adrese"
+
+desktop:
+  collapse: "Sakļaut"
+  expand: "Izvērst"
+  starting: "Sākšana…"
+  capturingStep: "Ieraksta $1. soli"
+  tipArmed: "Katrs klikšķis tiek saglabāts kā atsevišķs solis."
+  tipPaused: "Kamēr ieraksts ir apturēts, nekas netiek ierakstīts."
+  tipWaiting: "Pēc pirmā klikšķa šeit parādīsies pirmais solis."
+  tipLabel: "Padoms:"
+  hintStartStop: "nospiediet $1, lai sāktu vai pabeigtu ierakstu."
+  hintCapture: "nospiediet $1, lai ierakstītu soli bez klikšķa."
+  micAccessAsk: "macOS vienreiz lūgs atļauju izmantot mikrofonu."
+  micAccessRefused: "Piekļuve liegta. Atļaujiet Mimik izmantot mikrofonu privātuma un drošības iestatījumos."
+  armed: Gatavs
+  screenshotDelay: Ekrānuzņēmuma aizkave
+  keepClicksBeyondArea: Ierakstīt klikšķus ārpus apgabala
+  keepClicksBeyondAreaHint: "Arī klikšķi ārpus izvēlētā apgabala tiek saglabāti kā soļi, taču ekrānuzņēmumos redzams tikai izvēlētais apgabals."
+  guideInApp: "Pamācība lietotnē $1"
+  capturingSection: Ieraksts
+  milliseconds: ms
+  captureMode: Ko ierakstīt
+  modeWindow: Logs
+  modeScreen: Ekrāns
+  modeArea: Apgabals
+  drawArea: "Velciet ar peli, lai iezīmētu ieraksta apgabalu"
+  startSheetTitle: Sākt ierakstu
+  permissionsTitle: "Atļaujiet Mimik veikt ierakstu"
+  permissionsIntro: "Lai sāktu ierakstu, Mimik nepieciešamas divas atļaujas."
+  permissionAccessibility: "Pieejamība"
+  permissionAccessibilityHint: "Ļauj Mimik noteikt, kur klikšķināt un ko rakstāt."
+  permissionScreen: "Ekrāna ierakstīšana"
+  permissionScreenHint: "Ļauj Mimik saglabāt katra soļa ekrānuzņēmumu."
+  permissionScreenRestart: "Restartējiet Mimik, lai aktivizētu šo atļauju."
+  permissionRestart: "Restartēt Mimik"
+  moreStepsAfter: "Jaunie soļi tiks pievienoti pēc $1. soļa."
+  moreStepsFirst: "Jaunie soļi tiks pievienoti pirms pirmā soļa."
+  startButton: Sākt
+  shortcutsSection: "Īsinājumtaustiņi"
+  generalSection: "Vispārīgi"
+  appLanguage: "Lietotnes valoda"
+  appLanguageHint: "Mimik saskarnes valoda. Soļu aprakstu valodu var mainīt atsevišķi."
+  languageSystem: "Tāda pati kā sistēmā"
+  cardLanguage: "Valoda"
+  cardStartup: "Palaišana"
+  cardUpdates: "Atjauninājumi"
+  startAtLogin: "Palaist, piesakoties sistēmā"
+  startAtLoginHint: "Mimik tiks palaists paziņojumu apgabalā, neatverot logu."
+  startAtLoginHintMac: "Mimik tiks palaists, piesakoties sistēmā."
+  version: "Versija $1"
+  versionHint: "Mimik automātiski pārbauda, vai ir pieejami atjauninājumi."
+  checkUpdates: "Pārbaudīt atjauninājumus"
+  lastChecked: "Pēdējā pārbaude: $1"
+  checking: "Pārbaude…"
+  downloading: "Lejupielāde: $1%"
+  restartToUpdate: "Restartēt, lai atjauninātu"
+  versionAvailable: "Pieejama versija $1"
+  versionDownloaded: "Versija $1 ir lejupielādēta"
+  tryAgain: "Mēģināt vēlreiz"
+  updatesUnavailable: "Šai versijai atjauninājumi vēl nav pieejami"
+  restart: "Restartēt"
+  trayChecking: "Atjauninājumu pārbaude…"
+  trayDownloading: "Atjauninājuma lejupielāde: $1%"
+  trayQuit: "Aizvērt Mimik"
+  trayRecording: "Notiek ieraksts. Noklikšķiniet, lai to pabeigtu."
+  cannotRecord: "Mimik nevar veikt ierakstu"
+  needsX11: "Lai ierakstītu darbības citās lietotnēs, nepieciešama X11 sesija. Izrakstieties no sistēmas, pieteikšanās ekrānā izvēlieties Xorg vai X11 sesiju un vēlreiz palaidiet Mimik. Lai ierakstītu darbības pārlūkprogrammā, izmantojiet Mimik paplašinājumu."
+  getExtension: "Iegūt paplašinājumu"
+  updateReady: "Atjauninājums ir gatavs"
+  updateReadyMessage: "Restartējiet Mimik, lai instalētu versiju $1."
+  later: "Vēlāk"
+  updateFailed: "Neizdevās izveidot savienojumu ar atjauninājumu serveri"
+  upToDate: "Jums jau ir jaunākā versija"
+  cardScreenshots: "Ekrānuzņēmumi"
+  cardGlobalKeys: "Globālie īsinājumtaustiņi"
+  cardGlobalKeysHint: "Darbojas visās lietotnēs, kamēr Mimik ir palaists."
+  zoomLevel: "Tuvināt klikšķa vietu"
+  zoomLevelHint: "Šis iestatījums tiek izmantots jauniem ierakstiem. Automātiskajā režīmā visi soļi saglabā vienādu izmēru."
+  zoomAuto: "Automātiski"
+  zoomGuide: "Tālummaiņa"
+  typingDebounce: "Pabeigt teksta ievades soli pēc"
+  typingDebounceHint: "Ja tik ilgi neko nerakstāt, teksta ievades solis tiek pabeigts."
+  cardScreenshotsHint: "Izvēlieties, kas būs redzams katra soļa ekrānuzņēmumā."
+  captureModeHint: "Loga režīmā tiek ierakstīts tās lietotnes logs, kurā klikšķināt."
+  screenshotDelayHint: "Nedaudz nogaida pirms ekrānuzņēmuma saglabāšanas, lai izvēlnes paspētu atvērties."
+  seconds: "s"
+  shortcutRecord: "Sākt vai pabeigt ierakstu"
+  shortcutPause: "Apturēt vai turpināt ierakstu"
+  shortcutCapture: "Ierakstīt soli"
+  shortcutPress: "Nospiediet taustiņus…"
+  shortcutClear: "Notīrīt"
+
+guide:
+  guideMe: "Rādīt soli pa solim"
+  untitled: "Pamācība bez nosaukuma"
+  writingTitle: Nosaukuma izveide pēc ierakstītajiem soļiem...
+  writingDescription: "Apraksta izveide\u2026"
+  notFound: "Pamācība nav atrasta"
+  stepCount: "$1 solis"
+  stepCountPlural: "$1 soļi"
+  pageOf: "$1 / $2"
+  onDomain: "Pamācība vietnē $1"
+  newGuide: "Jauna pamācība"
+
+sort:
+  recentFirst: Jaunākās vispirms
+  oldestFirst: Vecākās vispirms
+  alphaAZ: "A-Z"
+  mostSteps: Pēc soļu skaita
+  gridView: Režģa skats
+  listView: Saraksta skats
+
+search:
+  recent: "Nesenās pamācības"
+  results: "$1 pamācības"
+  resultsOne: "1 pamācība"
+  noMatch: "Pēc “$1” nekas nav atrasts"
+  noMatchHint: "Mēģiniet meklēt kādu vārdu no pamācības nosaukuma."
+  noGuidesYet: Vēl nav pamācību
+
+confirmDelete:
+  title: "Dzēst pamācību?"
+  message: Pamācība tiks dzēsta pavisam. Šo darbību nevar atsaukt.
+  confirm: Dzēst pavisam
+
+editor:
+  guideHost: Vietnes adrese
+  guideHostInvalid: "Ievadiet vietnes adresi, piemēram, https://example.com"
+  backToLibrary: Atpakaļ uz pamācībām
+  openInDashboard: Atvērt
+  openInDashboardHint: Atveriet vadības panelī, lai rediģētu vai eksportētu pamācību
+  guideMe: "Rādīt soli pa solim"
+  guideMeUnavailable: Šajā pamācībā nav soļu, kurus var automātiski atkārtot
+  deleteThisStep: "Dzēst šo soli?"
+  selectStep: Atlasīt soli
+  selectedCount: "Atlasīti: $1"
+  deleteSelectedStep: "Dzēst $1 atlasīto soli?"
+  deleteSelectedSteps: "Dzēst $1 atlasītos soļus?"
+  copyTo: Kopēt uz
+  deselect: Atcelt atlasi
+  copyStepTo: "Kopēt 1 soli uz…"
+  copyStepsTo: "Kopēt $1 soļus uz…"
+  copyStepsHint: "Ekrānuzņēmumi, aizmiglotie apgabali un labojumi tiks saglabāti arī kopijā. Šī pamācība paliks nemainīga."
+  searchGuidesToCopyTo: Meklēt pamācības pēc nosaukuma
+  allGuides: Visas pamācības
+  sameSite: Tā pati vietne
+  sameApp: Tā pati lietotne
+  newGuide: Jauna pamācība
+  noGuidesToCopyTo: Nekas nav atrasts
+  copyStep: Kopēt 1 soli
+  copySteps: "Kopēt $1 soļus"
+  copyStepsFailed: Neizdevās kopēt soļus. Mēģiniet vēlreiz.
+  stepCopied: "No «$2» kopēts 1 solis"
+  stepsCopied: "No «$2» kopēti $1 soļi"
+  newStep: Jauns solis
+  replayUnconfirmed: "Iespējams, ieraksta laikā šis klikšķis lapā netika reģistrēts."
+  copyScreenshot: Kopēt ekrānuzņēmumu
+  screenshotCopied: Nokopēts
+  copyScreenshotFailed: "Neizdevās kopēt ekrānuzņēmumu. Mēģiniet vēlreiz."
+  duplicate: Izveidot kopiju
+  duplicateStep: Izveidot soļa kopiju
+  duplicateBelow: Kopēt zemāk
+  duplicateAbove: Kopēt augstāk
+  duplicateToStep: Uz norādīto soli
+  duplicateGo: Kopēt
+  duplicateLandsAt: "$1. solis"
+  duplicateFailed: Neizdevās izveidot kopiju. Mēģiniet vēlreiz.
+  noScreenshot: Nav ekrānuzņēmuma
+  edit: Rediģēt
+  done: Gatavs
+  versionHistory: Versiju vēsture
+  moreActions: Citas darbības
+  generateDescription: Izveidot aprakstu
+  regenerateDescription: Izveidot aprakstu no jauna
+  generatingDescription: "Apraksta izveide\u2026"
+  descriptionPlaceholder: Pievienot aprakstu
+  descriptionErrorNoApiKey: "Lai izveidotu aprakstus ar MI, pievienojiet API atslēgu iestatījumos."
+  descriptionErrorNoSteps: "Šajā pamācībā vēl nav soļu ar aprakstiem, ko apkopot."
+  descriptionErrorFailed: Neizdevās izveidot aprakstu. Mēģiniet vēlreiz.
+  descriptionErrorSaveFailed: "Neizdevās saglabāt jauno aprakstu. Mēģiniet vēlreiz."
+  writingStepDescription: "Apraksta izveide\u2026"
+  transcribingStepDescription: "Balss komentāra pārvēršana tekstā…"
+  rewriteAskAi: Jautāt MI
+  rewritePlaceholder: "Norādiet, kā vēlaties mainīt tekstu\u2026"
+  rewriteEnter: Enter
+  rewriteShorter: Īsāk
+  rewriteDetail: Detalizētāk
+  rewriteGrammar: Labot gramatiku
+  rewriteFormal: Formālāk
+  rewriteCasual: Brīvākā stilā
+  rewriteReplace: Aizstāt
+  rewriteDiscard: Atmest
+  rewriteErrorNoApiKey: "Lai pārveidotu tekstu ar MI, pievienojiet API atslēgu iestatījumos."
+  rewriteErrorFailed: Neizdevās pārveidot atlasīto tekstu. Mēģiniet vēlreiz.
+  rewriteErrorStale: Teksts ir mainījies. Atlasiet to vēlreiz.
+  restoreSpoken: Atjaunot sākotnēji teikto
+
+capture:
+  recordSteps: Ierakstīt soļus
+  moreStepsTitle: Ierakstīt papildu soļus
+  moreStepsBody: Jaunie soļi tiks pievienoti šeit. Izvēlieties cilni, kurā veikt ierakstu.
+  newCaptureBody: Izvēlieties cilni, kurā veikt ierakstu.
+  startCapture: Sākt ierakstu
+  thisTab: Šī cilne
+  noRecordableTabs: Šajā logā nav atvērtu cilņu, kurās var veikt ierakstu.
+
+blocks:
+  add: Pievienot bloku
+  heading: Virsraksts
+  callout: Piezīme
+  headingPlaceholder: Sadaļas virsraksts
+  calloutPlaceholder: Ierakstiet piezīmi
+  deleteHeading: "Dzēst šo virsrakstu?"
+  deleteCallout: "Dzēst šo piezīmi?"
+  variantInfo: Informācija
+  variantWarning: Brīdinājums
+  variantError: Kļūda
+  variantSuccess: Veiksmīgi
+  variantCustom: Pielāgots
+
+history:
+  title: "Versiju vēsture"
+  current: Pašreizējā versija
+  restore: Atjaunot
+  unchangedVersions: "Versijas bez izmaiņām ($1)"
+  readOnlyBanner: "Jūs skatāt iepriekšējo versiju. Aizveriet versiju vēsturi, lai atgrieztos pie pašreizējās versijas."
+  loadError: Neizdevās ielādēt versiju vēsturi. Mēģiniet vēlreiz.
+  restoreError: Neizdevās atjaunot versiju. Pēc brīža mēģiniet vēlreiz.
+  storageFull: Nepietiek vietas, lai saglabātu atjaunošanas punktu. Dzēsiet kādu pamācību un mēģiniet vēlreiz.
+  empty: "Vēl nav iepriekšējo versiju. Rediģējiet pamācību, lai izveidotu jaunu versiju."
+  nameVersion: Piešķirt versijai nosaukumu
+  namePlaceholder: Versijas nosaukums
+  allVersions: Visas versijas
+  namedOnly: Tikai versijas ar nosaukumu
+  emptyNamed: "Vēl nav versiju ar nosaukumu."
+  renameError: Neizdevās saglabāt nosaukumu. Mēģiniet vēlreiz.
+  changeTitle: Mainīts nosaukums
+  changeStepAdded: "Pievienots $1 solis"
+  changeStepsAdded: "Pievienoti $1 soļi"
+  changeStepRemoved: "Dzēsts $1 solis"
+  changeStepsRemoved: "Dzēsti $1 soļi"
+  changeStepEdited: "Rediģēts $1 solis"
+  changeStepsEdited: "Rediģēti $1 soļi"
+  changeStepReordered: Mainīta soļu secība
+  changeLink: "Mainīta $1 saite"
+  changeLinks: "Mainītas $1 saites"
+  changeImageReplaced: "Aizstāts $1 attēls"
+  changeImagesReplaced: "Aizstāti $1 attēli"
+  changeImageCropped: "Apgriezts $1 attēls"
+  changeImagesCropped: "Apgriezti $1 attēli"
+  changeImageAnnotated: "Pievienotas anotācijas $1 attēlam"
+  changeImagesAnnotated: "Pievienotas anotācijas $1 attēliem"
+  changeImageBlurred: "Aizmiglots $1 attēls"
+  changeImagesBlurred: "Aizmigloti $1 attēli"
+  changeAltText: Mainīts alternatīvais teksts
+
+emptyGuide:
+  title: Šī pamācība ir tukša
+  subtitle: "Sāciet ierakstu, lai pievienotu soļus"
+
+blurPanel:
+  title: "Viedā aizmiglošana"
+  manualMode: "Manuālais režīms"
+  selectElements: Atlasiet elementus, kurus vēlaties aizmiglot
+  clickToBlur: "Noklikšķiniet, lai aizmiglotu"
+  done: Gatavs
+  doneResume: "Gatavs · Turpināt ierakstu"
+  resetAll: "Atiestatīt visu"
+
+screenshotView:
+  zoomIn: Tuvināt
+  zoomOut: Tālināt
+  saved: Saglabāts
+  editMenu: Rediģēt ekrānuzņēmumu
+  downloadEdited: "Rediģētais attēls"
+  downloadOriginal: "Oriģinālais attēls"
+  edit: "Rediģēt"
+  addImage: Pievienot attēlu
+  replaceImage: Aizstāt attēlu
+  replaceHint: "Izvēlieties jaunu attēlu šim solim"
+  replaceDrop: "Noklikšķiniet, lai izvēlētos attēlu, vai ievelciet to šeit"
+  replaceFormats: "PNG, JPG vai WebP"
+  download: Lejupielādēt
+  deleteImage: Dzēst attēlu
+  deleteConfirm: "Dzēst šo ekrānuzņēmumu? Šo darbību nevar atsaukt."
+  imageDeleted: Attēls dzēsts
+  altButton: ALT
+  altLabel: Alternatīvais teksts
+  altPlaceholder: Aprakstiet attēlu ekrānlasītāju lietotājiem
+
+annotationEditor:
+  title: Rediģēt ekrānuzņēmumu
+  toolBox: Taisnstūris
+  toolArrow: Bultiņa
+  toolText: Teksts
+  toolSelect: "Atlasīt"
+  addTarget: "Pievienot klikšķa izcēlumu"
+  toolRedact: Aizklāt
+  toolCrop: Apgriezt
+  colorLabel: "Krāsa"
+  textPlaceholder: Ierakstiet tekstu…
+  targetBorder: Kontūras stils
+  modeAnnotate: "Anotēt"
+  toolLine: "Līnija"
+  duplicate: "Izveidot kopiju"
+  toolEllipse: "Elipse"
+  lineColor: "Līnijas krāsa"
+  fillColor: "Aizpildījuma krāsa"
+  lineWidth: "Līnijas biezums"
+  cornerRadius: "Stūru noapaļojums"
+  font: "Fonts"
+  bold: "Treknraksts"
+  italic: "Slīpraksts"
+  lineHeight: "Rindas augstums"
+  width_none: "Bez kontūras"
+  width_xs: "Ļoti plāna"
+  width_sm: "Plāna"
+  width_ms: "Nedaudz plānāka"
+  width_md: "Vidēja"
+  width_ml: "Nedaudz biezāka"
+  width_lg: "Bieza"
+  width_xl: "Ļoti bieza"
+  zoom: "Tālummaiņa"
+  cropHint: "Velciet, lai apgrieztu attēlu, vai velciet aiz stūra, lai mainītu apgabala izmēru"
+  resetCrop: "Atcelt apgriešanu"
+  arrowEnd: "Bultiņas gals"
+  fontSize: "Fonta lielums"
+  undo: "Atsaukt"
+  redo: "Atcelt atsaukšanu"
+  end_none: "Nav"
+  end_bar: "Svītra"
+  end_arrow: "Bultiņa"
+  end_arrow_solid: "Aizpildīta bultiņa"
+  end_circle: "Aplis"
+  end_circle_solid: "Aizpildīts aplis"
+  end_square: "Kvadrāts"
+  end_square_solid: "Aizpildīts kvadrāts"
+  done: Gatavs
+
+exportPreview:
+  voiceover: "Video ierunāšana"
+  voiceoverHint: "Katrs solis tiek nolasīts skaļi. Nākamais solis tiek rādīts, kad balss pabeidz lasīt."
+  audio: "Skaņa"
+  audioSilent: "Bez skaņas"
+  audioNarrated: "Ar ierunātu tekstu"
+  voiceoverNoKey: "Lai ierunātu video, iestatījumos pievienojiet API atslēgu vai norādiet savu serveri."
+  videoLength: "Video ilgums: $1"
+  videoLengthVoice: "Video ilgums: $1 → $2 ar ierunātu tekstu"
+  voiceoverCost: "$1 audio fragmenti · aptuveni $2 rakstzīmes ierunāšanai"
+  voiceoverFailed: "Neizdevās ierunāt video. Pārbaudiet API atslēgu iestatījumos."
+  voiceoverNoAudioCodec: "Video ir bez skaņas. Šī pārlūkprogramma neatbalsta skaņas pievienošanu video."
+  voiceoverNoKeySkip: "Video ir bez skaņas. Pievienojiet video ierunāšanai paredzēto API atslēgu iestatījumos."
+  voiceoverNothingToSay: "Video ir bez skaņas. Šajā pamācībā nav teksta, ko nolasīt."
+  narrating: "Ierunā $1. soli no $2"
+  preparingVoiceover: "Balss ieraksta sagatavošana"
+  stepDescriptions: "Soļu apraksti"
+  stepDescriptionsHint: "Rādīt soļu aprakstus video"
+  stepNumbers: "Soļu numuri"
+  stepNumbersHint: "Rādīt soļa numuru pirms katra apraksta video un GIF formātā"
+  resolution: "Video kvalitāte"
+  gifQuality: "GIF kvalitāte"
+  gif_low: "Zema"
+  gif_medium: "Vidēja"
+  gif_high: "Augsta"
+  res_720p: "720p"
+  res_1080p: "1080p"
+  title: "Eksporta priekšskatījums"
+  cover: "Titullapa"
+  coverHint: "Atsevišķa pirmā lapa ar nosaukumu un informāciju par pamācību"
+  screenshots: "Ekrānuzņēmumi"
+  screenshotsHint: "Izslēdziet, lai izveidotu īsāku dokumentu tikai ar tekstu"
+  stepUrls: "Soļu saites"
+  stepUrlsHint: "Rādīt tās lapas adresi, kurā veikts katrs solis"
+  imageScale: "Ekrānuzņēmumu izmērs"
+  scale_small: "Mazs"
+  scale_medium: "Vidējs"
+  scale_large: "Liels"
+  download: "Eksportēt $1"
+  rendering: "Priekšskatījuma atjaunināšana"
+  videoReady: "$1 soļi · aptuveni $2 min. video"
+  videoReadyHint: "Garām pamācībām video priekšskatījums netiek izveidots automātiski. Priekšskatījumā būs redzami visi soļi."
+  videoGenerate: "Izveidot priekšskatījumu"
+  modeDocument: "Dokuments"
+  modeVideo: "Video"
+  encodingVideo: "Video priekšskatījuma izveide"
+  videoFailed: "Neizdevās izveidot video priekšskatījumu"
+  bundle: "Mimik fails"
+  bundleHint: ".mimik fails, ko citi var importēt un rediģēt"
+  bundleStripInputs: "Noņemt ievadīto tekstu"
+  bundleStripInputsHint: "Ievadītais teksts tiks noņemts no soļu aprakstiem un saitēm. Ekrānuzņēmumos tas joprojām būs redzams."
+  bundleUrls: "Saites detalizācija"
+  url_origin: "Vietne"
+  url_path: "Lapa"
+  url_full: "Pilna adrese"
+  bundleRedactionNote: "Aizmiglotajos apgabalos sākotnējais attēla saturs tiek neatgriezeniski noņemts."
+  bundleTypedWarning: "$1 ekrānuzņēmumā ir redzams jūsu ievadītais teksts. Pirms kopīgošanas to aizmiglojiet."
+  bundleTypedWarningPlural: "$1 ekrānuzņēmumos ir redzams jūsu ievadītais teksts. Pirms kopīgošanas to aizmiglojiet."
+videoPlayer:
+  stepCount: "$1 soļi"
+  previousStep: "Iepriekšējais solis"
+  nextStep: "Nākamais solis"
+  speed: "Atskaņošanas ātrums"
+  mute: "Izslēgt skaņu"
+  unmute: "Ieslēgt skaņu"
+  spoken: "Ierunāts solis"
+  play: "Atskaņot"
+  pause: "Pauze"
+  fullscreen: "Pilnekrāna režīms"
+  exitFullscreen: "Iziet no pilnekrāna režīma"
+
+exportMenu:
+  docx: DOCX
+  html: HTML
+  markdown: Markdown
+  pdf: PDF
+  gif: GIF
+  video: Video
+  cancelProgress: "Atcelt · $1%"
+  bundle: "Mimik fails"
+
+onboarding:
+  getStarted: Sākt
+  blurTitle: "Viedā aizmiglošana"
+  openMimik: Atvērt Mimik
+  letterHello: "Vēl tikai viena lieta 👋"
+  letterNote: "Daži vārdi no mūsu komandas 👋"
+  letterThanks: "Mums tas ir jāpasaka: $1 Pēdējo nedēļu laikā Mimik zvaigznīšu skaits GitHub ir neticami pieaudzis, un tas viss ir pateicoties jums. Jūs dalāties ar Mimik, stāstāt par to draugiem, kolēģiem un dažādām kopienām. Mēs esam patiesi sajūsmināti!"
+  letterThankYou: "paldies!"
+  letterWorld: "Veidojot Mimik, vislielāko prieku mums sagādā tas, ka cilvēki visā pasaulē to izmanto. Ceram, ka Mimik arī turpmāk palīdzēs jums ietaupīt laiku un naudu, bet jūsu dati paliks tur, kur tiem jābūt: pie jums. Ir kāda ideja, ieteikums jaunai funkcijai vai atsauksme? $1. Mēs izlasām katru ziņu."
+  letterSayHi: "Uzrakstiet mums GitHub"
+  letterNewsTitle: "🚀 Lieliski jaunumi: Mimik Desktop ir klāt!"
+  letterNewsBody: "Viss, kas jums patīk Mimik pārlūka paplašinājumā, tagad pieejams arī darbvirsmas lietotnē."
+  letterNewsAction: "Lejupielādēt Mimik Desktop"
+  letterPromiseTitle: "Vispirms mūsu solījums"
+  letterPromise: "Mimik vienmēr būs bezmaksas un pieejams ar MIT licenci. Nekādu slēptu nosacījumu vai maksas ierobežojumu nākotnē. Tas ir mūsu solījums jums un lieliskajai kopienai, kas veidojas ap Mimik."
+  letterAskTitle: "Un neliels lūgums 🙏"
+  letterAskIntro: "Mimik aug, pateicoties jums. Palīdziet tam augt arī turpmāk:"
+  letterAskWrite: "Pastāstiet par Mimik savā blogā, jaunumu vēstulē vai sociālajos tīklos (īpaši Reddit, mums ļoti patīk Reddit!)"
+  letterAskVideo: "Izveidojiet video pamācību vai demonstrāciju YouTube"
+  letterAskFriend: "Pastāstiet par Mimik draugam vai kolēģim, kuram tas varētu noderēt"
+  letterSponsor: "Katrs raksts, video un ieteikums palīdz arvien vairāk cilvēkiem atklāt Mimik. Mēs to pamanām un ļoti novērtējam. Vēlaties palīdzēt vēl vairāk? Jūs varat $1. Jebkurš atbalsts, liels vai mazs, palīdz projektam turpināt attīstīties."
+  letterSponsorLink: "finansiāli atbalstīt Mimik GitHub"
+  letterSignoff: "Ar mīlestību,"
+  letterTeam: "Westpoint komanda ❤️"
+  helloTitle: "Paldies, ka instalējāt Mimik!"
+  helloMessage: "Veiciet uzdevumu vienu reizi, kā to darāt parasti, un Mimik pārvērtīs katru klikšķi par soli ar ekrānuzņēmumu. Sāksim ar iestatīšanu, tas aizņems tikai minūti."
+  chipDevice: "Darbojas jūsu ierīcē"
+  chipAccount: "Bez konta"
+  chipFree: "Bezmaksas · MIT licence"
+  loginWelcome: "Prieks jūs atkal redzēt!"
+  loginReady: "Mimik ir gatavs darbam"
+  writeTitle: "Kā Mimik veidos soļu aprakstus?"
+  writeMessage: "Katrs klikšķis kļūst par soli ar ekrānuzņēmumu. Izvēlieties, kā tiks veidots soļa teksts. To jebkurā brīdī varat mainīt iestatījumos."
+  basicTitle: "Vienkārši nosaukumi"
+  basicMessage: "Skaidri nosaukumi, kas veidoti pēc jūsu klikšķiem. Darbojas uzreiz, bez papildu iestatīšanas."
+  basicBest: "Vislabāk, lai uzreiz izmēģinātu Mimik"
+  basicExample: "Noklikšķiniet uz \"Norēķini\""
+  aiChoiceTitle: "MI veidoti apraksti"
+  aiChoiceMessage: "Pilni teikumi, ko veido jūsu izvēlētais MI pakalpojums, izmantojot jūsu API atslēgu. Pieejami arī balss komentāri."
+  aiChoiceMessageNoVoice: "Pilni teikumi, ko veido jūsu izvēlētais MI pakalpojums, izmantojot jūsu API atslēgu."
+  aiBest: "Vislabāk pamācībām, ko kopīgojat ar citiem"
+  aiExample: "Atveriet sadaļu Norēķini, lai apskatītu rēķinus un abonementu"
+  exampleMeta: "2. solis · Norēķini"
+  recordTitle: "Kur izvietot ieraksta vadības pogas?"
+  recordMessage: "Ieraksta pabeigšanas un apturēšanas pogas, kā arī pēdējais ierakstītais solis vienmēr būs pa rokai. To jebkurā brīdī varat mainīt iestatījumos."
+  panelMessage: "Panelis blakus lapai ar ieraksta vadības pogām un soļiem. Tas tiek atvērts, noklikšķinot uz Mimik ikonas."
+  panelBest: "Vislabāk lieliem ekrāniem"
+  cardMessage: "Neliels peldošais panelis virs lapas, kas ļauj saglabāt pilnu lapas platumu. Lai to atvērtu, noklikšķiniet uz Mimik ikonas."
+  cardBest: "Vislabāk klēpjdatoriem"
+  keyPrivacy: "Jūsu API atslēga tiek glabāta šajā ierīcē un nosūtīta tikai jūsu izvēlētajam pakalpojuma sniedzējam."
+  voiceToggleTitle: "Balss komentāri"
+  voiceToggleHint: "Pastāstiet, ko darāt, un Mimik pievienos jūsu komentāru nākamajam solim."
+  voiceNeedsKey: "Balss komentāru pārvēršanai tekstā tiek izmantots OpenAI vai Groq. Pievienojiet kāda no šiem pakalpojumiem API atslēgu."
+  makeTitle: "Pielāgojiet Mimik sev"
+  makeMessage: "Visas šīs iespējas ir brīvprātīgas. Tās vēlāk varat mainīt iestatījumos."
+  brandTitle: "Jūsu zīmols eksportētajās pamācībās"
+  brandHint: "Jūsu logotips un izvēlētā krāsa katrā eksportētajā PDF un HTML pamācībā."
+  blurHint: "Aizmiglojiet sensitīvu informāciju ekrānuzņēmumos, pirms dati tiek nosūtīti ārpus jūsu ierīces."
+  readyTitle: "Viss gatavs ierakstam!"
+  readyStepOpen: "Atveriet Mimik"
+  readyStepStart: "Noklikšķiniet uz Sākt ierakstu"
+  readyStepClick: "Veiciet nepieciešamās darbības"
+  readyStepGuide: "Saņemiet pamācību soli pa solim"
+  pinHere: "Piespraudiet šeit"
+  pinCardTitle: "Piespraudiet Mimik ērtākai piekļuvei"
+  pinCardMessage: "Noklikšķiniet uz puzles ikonas blakus adreses joslai un piespraudiet Mimik rīkjoslai."
+  pinMenuTitle: "Paplašinājumi"
+  trayTitle: "Mimik ir pieejams paziņojumu apgabalā"
+  trayMessage: "Sāciet ierakstu, izmantojot Mimik ikonu blakus pulkstenim, vai nospiediet $1 jebkurā lietotnē."
+  menuBarTitle: "Mimik ir pieejams izvēļņu joslā"
+  menuBarMessage: "Sāciet ierakstu, izmantojot Mimik ikonu ekrāna augšdaļā, vai nospiediet $1 jebkurā lietotnē."
+  starCardTitle: "Vienmēr bezmaksas un ar MIT licenci"
+  starCardMessage: "Bez konta un maksas ierobežojumiem. Zvaigznīte GitHub palīdz citiem atrast Mimik."
+  demoApp: "Acme Admin"
+  demoTitle: "Uzaicināt kolēģi"
+  demoField: "E-pasts"
+  demoButton: "Nosūtīt uzaicinājumu"
+  demoStepType: "Laukā \"E-pasts\" ievadiet \"ana@acme.com\""
+  demoStepClick: "Noklikšķiniet uz \"Nosūtīt uzaicinājumu\""
+  demoPlusStep: "+1 solis"
+  demoGuideMeta: "2 soļi · tikko"
+
+steps:
+  pressKey: 'Nospiediet $1 elementā "$2"'
+  toggleCheckbox: 'Mainiet izvēles rūtiņas "$1" stāvokli'
+  select: 'Atlasiet "$1"'
+  enter: 'Ievadiet "$1"'
+  toggleSwitch: 'Pārslēdziet "$1"'
+  clickLink: 'Noklikšķiniet uz saites "$1"'
+  click: 'Noklikšķiniet uz "$1"'
+  clickHere: "Noklikšķiniet šeit"
+  rightClick: 'Noklikšķiniet uz "$1" ar peles labo pogu'
+  rightClickHere: "Noklikšķiniet šeit ar peles labo pogu"
+  typeIntoField: 'Ievadiet tekstu $1 laukā "$2"'
+  typeInto: 'Ievadiet tekstu laukā "$1"'
+  type: 'Ievadiet "$1"'
+  typeSecret: "Ievadiet paroli"
+  copyFrom: 'Kopējiet no "$1"'
+  pasteInto: 'Ielīmējiet laukā "$1"'
+  cutFrom: 'Izgrieziet no "$1"'
+  drag: 'Velciet "$1"'
+  typeValueInto: 'Ievadiet "$1" laukā $2'
+  clearField: "Notīriet lauku $1"
+  textField: "teksta lauks"
+  navigate: Atveriet lapu
+  defaultAction: "$1 $2"
+
+export:
+  guideLabel: "PAMĀCĪBA"
+  endLabel: "PAMĀCĪBAS BEIGAS"
+  stepsRange: "Soļi no $1 līdz $2 (kopā $3)"
+  stepOf: "$1. solis no $2"
+  madeWith: "Izveidots ar Mimik"
+  created: Izveidots
+  source: Avots
+  step: Solis
+  steps: Soļi
+  stepLabel: "$1. solis"
+  stepsCount: "$1 soļi"
+  createdLabel: "Izveidots $1"
+  sourceLabel: "Avots: $1"
+
+voice:
+  turnOn: Ieslēgt balss komentārus
+  turnOff: Izslēgt balss komentārus
+  needsApiKey: "Balss komentāriem nepieciešama API atslēga"
+  pausedWithCapture: Balss komentāri ir apturēti kopā ar ierakstu
+  micStarting: Mikrofona ieslēgšana…
+  micHearing: Balss tiek uztverta
+  micQuiet: Nav skaņas
+  nextRecording: Balss komentāri ir ieslēgti un būs pieejami nākamajā ierakstā.
+  orderHint: Vispirms pastāstiet, ko darīsiet, un tad veiciet darbību. Jūsu komentārs tiks pievienots nākamajai darbībai.
+  transcribing: Balss komentāru pārvēršana tekstā…
+  transcribingHint: "Kad teksts būs gatavs, soļu apraksti tiks atjaunināti."
+  narrated: "Balss komentārs pievienots $1 solim."
+  narratedPlural: "Balss komentāri pievienoti $1 soļiem."
+  narratedNone: "Nevienu balss komentāru neizdevās sasaistīt ar kādu soli."
+  narratedUnscored: "Jūsu serveris neatgrieza atpazīšanas ticamības rādītājus, tāpēc balss komentāri netika izmantoti."
+  guideSafe: "Jūsu pamācība un ekrānuzņēmumi paliek nemainīgi."
+  openSettings: Atvērt iestatījumus
+  errorPermissionDenied: "Piekļuve mikrofonam ir bloķēta."
+  errorNoDevice: "Mikrofons nav atrasts."
+  errorNoAudio: "Mikrofons neuztvēra skaņu."
+  errorMissingApiKey: "Balss komentāru pārvēršanai tekstā nepieciešama API atslēga."
+  errorServerNotReady: "Balss komentāriem nepieciešama ar OpenAI protokolu saderīga servera adrese."
+  errorStreamEnded: "Ieraksta laikā pārtrūka mikrofona darbība."
+  errorNotRecording: "Balss komentāru ieraksts nebija sākts."
+  errorAlreadyRecording: "Balss komentāru ieraksts jau bija sākts."
+  errorUnsupported: Šī pārlūkprogramma neatbalsta balss komentāru ierakstīšanu.
+  errorUnknown: "Balss komentāru ieraksts negaidīti pārtrūka."
+
+micPermission:
+  title: Atļaut piekļuvi mikrofonam
+  checkingMessage: "Mikrofona piekļuves pārbaude…"
+  promptingMessage: "Pārlūkprogrammas paziņojumā izvēlieties «Atļaut». Šī cilne tiks aizvērta automātiski."
+  grantedTitle: Mikrofons ir gatavs darbam
+  grantedMessage: "Atgriešanās iepriekšējā skatā."
+  deniedTitle: Piekļuve mikrofonam ir bloķēta
+  deniedMessage: "Noklikšķiniet uz ikonas pa kreisi no adreses joslas, atļaujiet piekļuvi mikrofonam un mēģiniet vēlreiz."
+  retry: Mēģināt vēlreiz
+  privacy: "Audio tiek nosūtīts jūsu izvēlētajam runas atpazīšanas pakalpojumam. Mimik to nesaglabā."
+
+aiStatus:
+  rejected: "$1 noraidīja jūsu API atslēgu."
+  noCredits: "Jūsu $1 kontā nav pieejamu kredītu."
+  rateLimited: "$1 ierobežo Mimik pieprasījumu biežumu."
+  modelInvalid: "$1 nepiedāvā šo modeli jūsu kontam."
+  quota: "Pieprasījums šim modelim bija pārāk apjomīgs."
+  network: "Mimik neizdevās izveidot savienojumu ar $1."
+  unknown: "$1 noraidīja pieprasījumu."
+  actionCheckKey: "Pārbaudiet API atslēgu iestatījumos."
+  actionAddCredits: "Papildiniet konta atlikumu un vēlreiz pārbaudiet API atslēgu."
+  actionWait: "Nedaudz uzgaidiet, pirms turpināt ierakstīšanu."
+  actionPickModel: "Iestatījumos izvēlieties citu modeli."
+  actionConnection: "Pārbaudiet interneta savienojumu."
+
+stepSource:
+  ai: "MI"
+  voice: "Balss"
+  basic: "Pamata"
+  edited: "Rediģēts"
+  hint: "Apraksta izcelsme"
+
+import:
+  title: "Importēt pamācību"
+  dialogDescription: "Pārskatiet pamācību, pirms pievienojat to savai bibliotēkai"
+  button: "Importēt"
+  dropHere: "Ievelciet .mimik failu šeit, lai to importētu"
+  reading: "Faila ielāde"
+  confirm: "Pievienot bibliotēkai"
+  cancel: "Atcelt"
+  guideMeHint: "Pamācība ierakstīta vietnē $1. Automātiska soļu atkārtošana ir pieejama tikai šajā vietnē."
+  noteRedacted: "Autors ir noņēmis aizmigloto apgabalu sākotnējo saturu, un to nevar atjaunot."
+  noteInputs: "Laukos ievadītais teksts nav iekļauts."
+  noteUrls: "Saites ir saīsinātas līdz lapas adresei."
+  noteUrlsOrigin: "Saites ir saīsinātas līdz vietnes adresei."
+  errorUnreadable: "Neizdevās atvērt failu. Iespējams, tas ir bojāts vai nepilnīgs."
+  errorNotABundle: "Šis nav Mimik fails. Izvēlieties no Mimik eksportētu failu."
+  errorVersion: "Šis fails ir izveidots jaunākā Mimik versijā. Atjauniniet Mimik un mēģiniet vēlreiz."
+  errorEmpty: "Šajā failā nav neviena soļa."
+  errorFailed: "Neizdevās saglabāt pamācību bibliotēkā. Mēģiniet to importēt vēlreiz."
+transcript:
+  title: Balss komentāru atšifrējums
+  empty: Šajā ierakstā nav balss komentāru.
+  loadError: Neizdevās ielādēt atšifrējumu. Mēģiniet vēlreiz.
+  filterAll: "Visi ($1)"
+  filterUnused: "Neizmantotie ($1)"
+  privacyNote: "Tiek glabāts tikai šajā ierīcē. Netiek iekļauts eksportētajās pamācībās un tiek dzēsts kopā ar pamācību."
+  usedInStep: "$1. solis"
+  readOnlyHint: Ieslēdziet rediģēšanas režīmu augšējā joslā, lai pievienotu šos teksta fragmentus kādam solim.
+  notUsed: Nav izmantots
+  filteredOut: Izfiltrēts
+  addToStep: "Pievienot $1. solim"
+  copyAll: Kopēt visu
+  download: Lejupielādēt
+  delete: Dzēst atšifrējumu
+  confirmDelete: "Dzēst šo atšifrējumu? Šo darbību nevar atsaukt."
+
+stepKind:
+  click: "Klikšķis"
+  type: "Teksta ievade"
+  key: "Taustiņš"
+  navigate: "Lapa"
+  note: "Piezīme"
+outline:
+  title: Saturs
+  untitledStep: Solis bez nosaukuma
+  moreSelected: "+$1"
+  instructions: Nospiediet atstarpes taustiņu, lai satvertu soli. Izmantojiet bulttaustiņus, lai to pārvietotu, atstarpes taustiņu, lai novietotu, vai Esc, lai atceltu pārvietošanu.
+  pickedUp: "Satverts $1"
+  movedOver: "$1 pārvietots uz $2 pozīciju"
+  droppedOver: "$1 novietots $2 pozīcijā"
+  dropped: "$1 novietots"
+  cancelled: "$1 pārvietošana atcelta"
+  selected: Atlasīts

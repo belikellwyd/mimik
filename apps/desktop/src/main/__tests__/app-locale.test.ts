@@ -4,6 +4,7 @@ import { appLocale } from '../app-locale';
 describe('appLocale', () => {
   it('takes the language picked in settings', () => {
     expect(appLocale('de', 'en-US')).toBe('de');
+    expect(appLocale('lv', 'en-US')).toBe('lv');
   });
 
   it('follows the system when nothing or an unknown language is picked', () => {
@@ -18,6 +19,10 @@ describe('appLocale', () => {
     expect(appLocale(null, 'zh-TW')).toBe('zh-TW');
     expect(appLocale(null, 'zh-HK')).toBe('zh-TW');
     expect(appLocale(null, 'zh')).toBe('zh-CN');
+  });
+
+  it('follows the system into Latvian', () => {
+    expect(appLocale(null, 'lv-LV')).toBe('lv');
   });
 
   it('falls back to English for a language Mimik does not ship', () => {

@@ -68,6 +68,7 @@ const LOCALE_MAP: Record<string, string> = {
   'pt-BR': 'pt-BR',
   fr: 'fr',
   de: 'de-DE',
+  lv: 'lv-LV',
   ru: 'ru-RU',
   'zh-CN': 'zh-CN',
   'zh-TW': 'zh-TW',

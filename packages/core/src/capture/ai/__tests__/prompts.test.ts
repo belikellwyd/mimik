@@ -79,6 +79,10 @@ describe('getLanguageSuffix', () => {
     expect(getLanguageSuffix('de')).toContain('auf Deutsch');
   });
 
+  it('writes the Latvian instruction in Latvian', () => {
+    expect(getLanguageSuffix('lv-LV')).toContain('latviešu valodā');
+  });
+
   it('tells every language to leave UI labels alone', () => {
     expect(getLanguageSuffix('es')).toContain('No traduzcas');
     expect(getLanguageSuffix('de')).toContain('Übersetze keine');
@@ -87,8 +91,8 @@ describe('getLanguageSuffix', () => {
 });
 
 describe('AI_LANGUAGES', () => {
-  it('has 10 supported languages', () => {
-    expect(AI_LANGUAGES).toHaveLength(10);
+  it('has 11 supported languages', () => {
+    expect(AI_LANGUAGES).toHaveLength(11);
   });
 
   it('includes English as first entry', () => {
@@ -110,6 +114,10 @@ describe('AI_LANGUAGES', () => {
 
   it('includes Russian', () => {
     expect(AI_LANGUAGES).toContainEqual({ code: 'ru', label: 'Русский' });
+  });
+
+  it('includes Latvian under its native name', () => {
+    expect(AI_LANGUAGES).toContainEqual({ code: 'lv', label: 'Latviešu' });
   });
 
   it('each entry has code and label', () => {

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { i18n } from '@/core/env';
 import { exportGuideAsHTML } from '@/core/export/html-export';
 import { DEFAULT_EXPORT_OPTIONS } from '@/core/export/options';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
@@ -107,6 +108,22 @@ describe('exportGuideAsHTML font', () => {
         new RegExp(`font-weight: ${weight}; font-display: swap; src: url\\(data:font/woff2;base64,`),
       );
     }
+  });
+});
+
+describe('exportGuideAsHTML language', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('sets the document language to the active application locale', async () => {
+    vi.spyOn(i18n, 't').mockImplementation((key: string) => (key === 'meta.locale' ? 'lv' : key));
+
+    expect(await render([], new Map())).toContain('<html lang="lv">');
+  });
+
+  it('falls back to English when the application locale is invalid', async () => {
+    vi.spyOn(i18n, 't').mockImplementation((key: string) => (key === 'meta.locale' ? 'not_a_locale' : key));
+
+    expect(await render([], new Map())).toContain('<html lang="en">');
   });
 });
 

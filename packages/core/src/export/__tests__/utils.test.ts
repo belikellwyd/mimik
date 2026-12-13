@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { i18n } from '@/core/env';
 import {
   blobToBase64,
   blobToDataUrl,
@@ -101,11 +102,20 @@ describe('extractDomain', () => {
 });
 
 describe('formatDate', () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it('returns a formatted date string', () => {
     const ts = new Date('2025-03-15T12:00:00Z').getTime();
     const result = formatDate(ts);
     expect(result).toContain('2025');
     expect(result).toContain('15');
+  });
+
+  it('uses the abbreviated Latvian date format', () => {
+    vi.spyOn(i18n, 't').mockImplementation((key: string) => (key === 'meta.locale' ? 'lv' : key));
+    const ts = new Date('2026-12-13T12:00:00Z').getTime();
+
+    expect(formatDate(ts)).toBe('2026. g. 13. dec.');
   });
 });
 

@@ -3,7 +3,8 @@ import { i18n } from '@/core/env';
 import { fitLogo, loadBranding } from '@/core/export/branding';
 import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
 import { CONTENT_BOTTOM_MM, HEAD_BAND_MM, PAGE_MARGIN_MM, STEP_TOP_MM } from '@/core/export/page';
-import { measurer, needsRaster, rasterize, wrap } from '@/core/export/pdf-text';
+import { installPdfFont } from '@/core/export/pdf-font';
+import { measurer, rasterize, wrap } from '@/core/export/pdf-text';
 import {
   blobToDataUrl,
   clampLines,
@@ -46,6 +47,9 @@ const LOGO_MAX_W = 34;
 const LOGO_MAX_H = 15;
 const HEAD_LOGO_W = 18;
 const HEAD_LOGO_H = 5;
+const HEAD_TEXT_GAP = 6;
+const HEAD_TEXT_SIZE = 8;
+const HEAD_TEXT_MIN_SIZE = 6;
 const COVER_RULE_GAP = 8;
 const TITLE_LINE_H = 11;
 const TEXT_LINE_H = 5;
@@ -78,20 +82,33 @@ const HAIR: [number, number, number] = [229, 231, 235];
 const PAPER: [number, number, number] = [255, 255, 255];
 
 type Rgb = readonly [number, number, number];
+type PdfFont = Awaited<ReturnType<typeof installPdfFont>>;
+type TextAlign = 'left' | 'center' | 'right';
 
-function splitFor(doc: jsPDF, text: string, maxWidth: number, size: number, bold: boolean): string[] {
-  if (!needsRaster(text)) return doc.splitTextToSize(text, maxWidth);
+interface WriteOptions {
+  align?: TextAlign;
+  charSpace?: number;
+  renderingMode?: 'invisible';
+}
+
+function splitFor(doc: jsPDF, font: PdfFont, text: string, maxWidth: number, size: number, bold: boolean): string[] {
+  doc.setFontSize(size);
+  font.use(doc, bold);
+  if (font.supports(text)) return doc.splitTextToSize(text, maxWidth);
   const measure = measurer(size, bold);
   return measure ? wrap(text, maxWidth, measure) : doc.splitTextToSize(text, maxWidth);
 }
 
-function widthOf(doc: jsPDF, text: string, size: number, bold: boolean): number {
-  if (!needsRaster(text)) return doc.getTextWidth(text);
+function widthOf(doc: jsPDF, font: PdfFont, text: string, size: number, bold: boolean): number {
+  doc.setFontSize(size);
+  font.use(doc, bold);
+  if (font.supports(text)) return doc.getTextWidth(text);
   return measurer(size, bold)?.(text) ?? doc.getTextWidth(text);
 }
 
 function writeLines(
   doc: jsPDF,
+  font: PdfFont,
   lines: string[],
   x: number,
   baseline: number,
@@ -99,22 +116,25 @@ function writeLines(
   bold: boolean,
   color: Rgb,
   lineHeight: number,
+  options: WriteOptions = {},
 ): void {
   doc.setFontSize(size);
-  doc.setFont('helvetica', bold ? 'bold' : 'normal');
+  font.use(doc, bold);
   doc.setTextColor(color[0], color[1], color[2]);
-  const raster = lines.some(needsRaster)
+  const raster = lines.some((line) => !font.supports(line))
     ? rasterize(lines, size, bold, lineHeight, `rgb(${color[0]},${color[1]},${color[2]})`)
     : null;
   if (raster) {
     try {
-      doc.addImage(raster.dataUrl, 'PNG', x, baseline - raster.ascent, raster.width, raster.height);
+      const imageX =
+        options.align === 'right' ? x - raster.width : options.align === 'center' ? x - raster.width / 2 : x;
+      doc.addImage(raster.dataUrl, 'PNG', imageX, baseline - raster.ascent, raster.width, raster.height);
       return;
     } catch (err) {
       logger.warn('PDF: failed to draw rasterised text, falling back to the base font', err);
     }
   }
-  doc.text(lines, x, baseline);
+  doc.text(lines, x, baseline, options);
 }
 
 export async function exportGuideAsPDF(
@@ -125,6 +145,7 @@ export async function exportGuideAsPDF(
 ): Promise<Blob> {
   const opts = options ?? (await loadExportOptions());
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const font = await installPdfFont(doc);
   const actions = actionSteps(steps);
   const numbers = stepNumbers(steps);
   const domain = extractDomain(steps);
@@ -133,18 +154,32 @@ export async function exportGuideAsPDF(
   const logo = brand.logo ? fitLogo(brand.logo, LOGO_MAX_W, LOGO_MAX_H) : null;
   const headLogo = !opts.cover && brand.logo ? fitLogo(brand.logo, HEAD_LOGO_W, HEAD_LOGO_H) : null;
   const headRight = headLogo ? RIGHT - headLogo.width - 4 : RIGHT;
+  const maxStep = String(Math.max(actions.length, 1));
+  const headLabels = [
+    i18n.t('export.stepsRange', ['1', maxStep, maxStep]),
+    i18n.t('export.stepOf', [maxStep, maxStep]),
+  ];
+  let headTextSize = HEAD_TEXT_SIZE;
+  while (
+    headTextSize > HEAD_TEXT_MIN_SIZE &&
+    Math.max(...headLabels.map((label) => widthOf(doc, font, label, headTextSize, false))) > headRight - MARGIN
+  ) {
+    headTextSize -= 0.5;
+  }
+  const headLabelWidth = Math.max(...headLabels.map((label) => widthOf(doc, font, label, headTextSize, false)));
+  const headTitleWidth = Math.max(1, headRight - MARGIN - headLabelWidth - HEAD_TEXT_GAP);
   const imgWidth = TEXT_COL * IMAGE_SCALE_FACTORS[opts.imageScale];
   const frameRatio = dominantRatio(screenshots);
   if (opts.cover) {
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(HEAD_TEXT_SIZE);
+    font.use(doc, true);
     doc.setTextColor(...MUTED);
-    doc.text(i18n.t('export.guideLabel'), MARGIN, MARGIN + 4, { charSpace: 0.6 });
+    writeLines(doc, font, [i18n.t('export.guideLabel')], MARGIN, MARGIN + 4, 8, true, MUTED, 3, { charSpace: 0.6 });
 
     doc.setFontSize(30);
     doc.setTextColor(...INK);
-    const titleLines = clampLines(splitFor(doc, guide.title, CONTENT_W * 0.82, 30, true), MAX_TITLE_LINES);
-    writeLines(doc, titleLines, MARGIN, MARGIN + 26, 30, true, INK, TITLE_LINE_H);
+    const titleLines = clampLines(splitFor(doc, font, guide.title, CONTENT_W * 0.82, 30, true), MAX_TITLE_LINES);
+    writeLines(doc, font, titleLines, MARGIN, MARGIN + 26, 30, true, INK, TITLE_LINE_H);
 
     const titleBottom = MARGIN + 26 + (titleLines.length - 1) * TITLE_LINE_H;
     if (brand.logo && logo) {
@@ -158,10 +193,10 @@ export async function exportGuideAsPDF(
     let y = titleBottom + COVER_RULE_GAP;
     if (guide.description) {
       doc.setFontSize(11);
-      doc.setFont('helvetica', 'normal');
+      font.use(doc, false);
       doc.setTextColor(...MUTED);
-      const descLines = clampLines(splitFor(doc, guide.description, CONTENT_W * 0.7, 11, false), MAX_DESC_LINES);
-      writeLines(doc, descLines, MARGIN, y + 4, 11, false, MUTED, 5);
+      const descLines = clampLines(splitFor(doc, font, guide.description, CONTENT_W * 0.7, 11, false), MAX_DESC_LINES);
+      writeLines(doc, font, descLines, MARGIN, y + 4, 11, false, MUTED, 5);
       y += 4 + (descLines.length - 1) * 5 + COVER_RULE_GAP;
     }
 
@@ -173,32 +208,37 @@ export async function exportGuideAsPDF(
     const yValue = yLabel + META_DROP;
     const drawLabel = (text: string, x: number) => {
       doc.setFontSize(7.5);
-      doc.setFont('helvetica', 'bold');
+      font.use(doc, true);
       doc.setTextColor(...MUTED);
-      doc.text(text, x, yLabel, { charSpace: 0.4 });
+      writeLines(doc, font, [text], x, yLabel, 7.5, true, MUTED, 3, { charSpace: 0.4 });
     };
 
     const yText = yValue - META_VALUE_LIFT;
 
     drawLabel(i18n.t('export.steps').toUpperCase(), MARGIN);
     doc.setFontSize(META_NUM_SIZE);
-    doc.setFont('helvetica', 'bold');
+    font.use(doc, true);
     doc.setTextColor(...accent);
-    doc.text(String(actions.length).padStart(2, '0'), MARGIN, yValue);
+    writeLines(doc, font, [String(actions.length).padStart(2, '0')], MARGIN, yValue, META_NUM_SIZE, true, accent, 10);
 
     drawLabel(i18n.t('export.created').toUpperCase(), MARGIN + META_COL_W);
     doc.setFontSize(META_VALUE_SIZE);
-    doc.setFont('helvetica', 'normal');
+    font.use(doc, false);
     doc.setTextColor(...INK);
-    doc.text(formatDate(guide.createdAt), MARGIN + META_COL_W, yText);
+    writeLines(doc, font, [formatDate(guide.createdAt)], MARGIN + META_COL_W, yText, META_VALUE_SIZE, false, INK, 4);
 
     if (domain) {
       const x = MARGIN + META_COL_W * 2;
       drawLabel(i18n.t('export.source').toUpperCase(), x);
       doc.setFontSize(META_VALUE_SIZE);
-      doc.setFont('helvetica', 'normal');
+      font.use(doc, false);
       doc.setTextColor(...accent);
-      doc.textWithLink(domain, x, yText, { url: `https://${domain}` });
+      if (font.supports(domain)) doc.textWithLink(domain, x, yText, { url: `https://${domain}` });
+      else {
+        const domainWidth = widthOf(doc, font, domain, META_VALUE_SIZE, false);
+        writeLines(doc, font, [domain], x, yText, META_VALUE_SIZE, false, accent, 4);
+        doc.link(x, yText - META_VALUE_SIZE * 0.3, domainWidth, META_VALUE_SIZE * 0.4, { url: `https://${domain}` });
+      }
     }
   }
   const pageSteps: number[][] = [];
@@ -208,9 +248,19 @@ export async function exportGuideAsPDF(
     if (coverPages > 0 || pageSteps.length > 0) doc.addPage();
     pageSteps.push([]);
     doc.setFontSize(8);
-    doc.setFont('helvetica', 'bold');
+    font.use(doc, true);
     doc.setTextColor(...INK);
-    writeLines(doc, [splitFor(doc, guide.title, CONTENT_W * 0.7, 8, true)[0]!], MARGIN, MARGIN + 3, 8, true, INK, 3);
+    writeLines(
+      doc,
+      font,
+      [splitFor(doc, font, guide.title, headTitleWidth, HEAD_TEXT_SIZE, true)[0]!],
+      MARGIN,
+      MARGIN + 3,
+      HEAD_TEXT_SIZE,
+      true,
+      INK,
+      3,
+    );
     if (brand.logo && headLogo) {
       try {
         doc.addImage(
@@ -235,23 +285,26 @@ export async function exportGuideAsPDF(
 
   if (!opts.cover && guide.description) {
     doc.setFontSize(LEAD_SIZE);
-    doc.setFont('helvetica', 'normal');
+    font.use(doc, false);
     doc.setTextColor(...MUTED);
-    const leadLines = clampLines(splitFor(doc, guide.description, CONTENT_W * 0.8, LEAD_SIZE, false), MAX_LEAD_LINES);
-    writeLines(doc, leadLines, MARGIN, sy + LEAD_BASELINE, LEAD_SIZE, false, MUTED, LEAD_LINE_H);
+    const leadLines = clampLines(
+      splitFor(doc, font, guide.description, CONTENT_W * 0.8, LEAD_SIZE, false),
+      MAX_LEAD_LINES,
+    );
+    writeLines(doc, font, leadLines, MARGIN, sy + LEAD_BASELINE, LEAD_SIZE, false, MUTED, LEAD_LINE_H);
     sy += LEAD_BASELINE + (leadLines.length - 1) * LEAD_LINE_H + LEAD_GAP;
   }
 
   for (const step of steps) {
     if (isBlock(step)) {
-      sy = drawBlock(doc, step, sy, startStepPage);
+      sy = drawBlock(doc, font, step, sy, startStepPage);
       continue;
     }
     const stepNum = String(numbers.get(step.id) ?? 0).padStart(2, '0');
 
     doc.setFontSize(11);
-    doc.setFont('helvetica', 'bold');
-    const descLines = splitFor(doc, step.description, TEXT_COL, 11, true);
+    font.use(doc, true);
+    const descLines = splitFor(doc, font, step.description, TEXT_COL, 11, true);
 
     const screenshot = opts.screenshots ? screenshots.get(step.id) : undefined;
     let imgDataUrl: string | null = null;
@@ -278,43 +331,47 @@ export async function exportGuideAsPDF(
     pageSteps[pageSteps.length - 1]!.push(numbers.get(step.id) ?? 0);
 
     doc.setFontSize(30);
-    doc.setFont('helvetica', 'bold');
+    font.use(doc, true);
     doc.setTextColor(...accent);
-    doc.text(stepNum, MARGIN, sy + 8);
+    writeLines(doc, font, [stepNum], MARGIN, sy + 8, 30, true, accent, 10);
 
     doc.setDrawColor(...INK);
     doc.setLineWidth(0.3);
     doc.line(TEXT_X, sy, RIGHT, sy);
 
-    writeLines(doc, descLines, TEXT_X, sy + 6, 11, true, INK, TEXT_LINE_H);
+    writeLines(doc, font, descLines, TEXT_X, sy + 6, 11, true, INK, TEXT_LINE_H);
 
-    let ux = TEXT_X + widthOf(doc, descLines[descLines.length - 1]!, 11, true);
+    let ux = TEXT_X + widthOf(doc, font, descLines[descLines.length - 1]!, 11, true);
     let uy = sy + 6 + (descLines.length - 1) * 5;
 
     const stepCtx = opts.stepUrls ? stepContext(step, 64) : null;
     if (stepCtx) {
       const label = stepCtx.label;
       doc.setFontSize(9);
-      doc.setFont('helvetica', 'normal');
+      font.use(doc, false);
       const sep = '   ·   ';
-      const sepW = doc.getTextWidth(sep);
-      const urlW = doc.getTextWidth(label);
+      const sepW = widthOf(doc, font, sep, 9, false);
+      const urlW = widthOf(doc, font, label, 9, false);
       if (ux + sepW + urlW > RIGHT) {
         ux = TEXT_X;
         uy += 5;
       } else {
         doc.setTextColor(...MUTED);
-        doc.text(sep, ux, uy);
+        writeLines(doc, font, [sep], ux, uy, 9, false, MUTED, 3);
         ux += sepW;
       }
       doc.setTextColor(...accent);
       if (stepCtx.href) {
-        doc.textWithLink(label, ux, uy, { url: stepCtx.href });
+        if (font.supports(label)) doc.textWithLink(label, ux, uy, { url: stepCtx.href });
+        else {
+          writeLines(doc, font, [label], ux, uy, 9, false, accent, 3);
+          doc.link(ux, uy - 3, urlW, 4, { url: stepCtx.href });
+        }
         doc.setDrawColor(...accent);
         doc.setLineWidth(0.2);
         doc.line(ux, uy + 0.9, ux + urlW, uy + 0.9);
       } else {
-        doc.text(label, ux, uy);
+        writeLines(doc, font, [label], ux, uy, 9, false, accent, 3);
       }
     }
 
@@ -322,7 +379,10 @@ export async function exportGuideAsPDF(
     if (imgDataUrl) {
       doc.addImage(imgDataUrl, 'JPEG', TEXT_X + img.x, iy + img.y, img.width, img.height);
       const altText = screenshot?.edits?.alt || i18n.t('export.stepLabel', [stepNum]);
-      doc.text(doc.splitTextToSize(altText, frame.width), TEXT_X, iy + 4, { renderingMode: 'invisible' });
+      if (font.supports(altText)) {
+        const altLines = splitFor(doc, font, altText, frame.width, 9, false);
+        writeLines(doc, font, altLines, TEXT_X, iy + 4, 9, false, INK, 4, { renderingMode: 'invisible' });
+      }
       iy += frame.height;
     }
     sy = iy + STEP_GAP;
@@ -331,8 +391,8 @@ export async function exportGuideAsPDF(
   const attribution = brand.attribution ? i18n.t('export.madeWith') : '';
   for (let p = 1; p <= totalPages; p++) {
     doc.setPage(p);
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(headTextSize);
+    font.use(doc, false);
     doc.setTextColor(...MUTED);
 
     const onPage = pageSteps[p - 1 - coverPages];
@@ -341,30 +401,30 @@ export async function exportGuideAsPDF(
         onPage.length > 1
           ? i18n.t('export.stepsRange', [String(onPage[0]), String(onPage[onPage.length - 1]), String(actions.length)])
           : i18n.t('export.stepOf', [String(onPage[0]), String(actions.length)]);
-      doc.text(range, headRight, MARGIN + 3, { align: 'right' });
+      writeLines(doc, font, [range], headRight, MARGIN + 3, headTextSize, false, MUTED, 3, { align: 'right' });
     }
 
     doc.setDrawColor(...HAIR);
     doc.setLineWidth(0.3);
     doc.line(MARGIN, FOOTER_Y, RIGHT, FOOTER_Y);
     const fy = FOOTER_Y + 4;
-    if (brand.footer) writeLines(doc, [brand.footer], MARGIN, fy, 8, false, MUTED, 3);
-    if (attribution) doc.text(attribution, PAGE_W / 2, fy, { align: 'center' });
-    doc.text(`${p} / ${totalPages}`, RIGHT, fy, { align: 'right' });
+    if (brand.footer) writeLines(doc, font, [brand.footer], MARGIN, fy, 8, false, MUTED, 3);
+    if (attribution) writeLines(doc, font, [attribution], PAGE_W / 2, fy, 8, false, MUTED, 3, { align: 'center' });
+    writeLines(doc, font, [`${p} / ${totalPages}`], RIGHT, fy, 8, false, MUTED, 3, { align: 'right' });
   }
 
   return doc.output('blob');
 }
 
-function drawBlock(doc: jsPDF, step: Step, y: number, nextPage: () => number): number {
+function drawBlock(doc: jsPDF, font: PdfFont, step: Step, y: number, nextPage: () => number): number {
   if (step.blockType === 'heading') {
     doc.setFontSize(HEADING_SIZE);
-    doc.setFont('helvetica', 'bold');
-    const lines = splitFor(doc, step.description, CONTENT_W, HEADING_SIZE, true);
+    font.use(doc, true);
+    const lines = splitFor(doc, font, step.description, CONTENT_W, HEADING_SIZE, true);
     const blockH = HEADING_BASELINE + (lines.length - 1) * HEADING_LINE_H + HEADING_RULE_GAP;
     let sy = y;
     if (sy + blockH > CONTENT_BOTTOM_MM && sy > STEP_TOP) sy = nextPage();
-    writeLines(doc, lines, MARGIN, sy + HEADING_BASELINE, HEADING_SIZE, true, INK, HEADING_LINE_H);
+    writeLines(doc, font, lines, MARGIN, sy + HEADING_BASELINE, HEADING_SIZE, true, INK, HEADING_LINE_H);
     const ruleY = sy + blockH;
     doc.setDrawColor(...INK);
     doc.setLineWidth(0.3);
@@ -377,8 +437,8 @@ function drawBlock(doc: jsPDF, step: Step, y: number, nextPage: () => number): n
   const fill = hexToRgb(tint(accent)) ?? PAPER;
   const textX = MARGIN + CALLOUT_BAR_W + CALLOUT_PAD_X;
   doc.setFontSize(CALLOUT_SIZE);
-  doc.setFont('helvetica', 'normal');
-  const lines = splitFor(doc, step.description, RIGHT - CALLOUT_PAD_X - textX, CALLOUT_SIZE, false);
+  font.use(doc, false);
+  const lines = splitFor(doc, font, step.description, RIGHT - CALLOUT_PAD_X - textX, CALLOUT_SIZE, false);
   const boxH = CALLOUT_PAD_Y * 2 + lines.length * CALLOUT_LINE_H;
   let sy = y;
   if (sy + boxH > CONTENT_BOTTOM_MM && sy > STEP_TOP) sy = nextPage();
@@ -386,6 +446,6 @@ function drawBlock(doc: jsPDF, step: Step, y: number, nextPage: () => number): n
   doc.roundedRect(MARGIN, sy, CONTENT_W, boxH, CALLOUT_RADIUS, CALLOUT_RADIUS, 'F');
   doc.setFillColor(...bar);
   doc.rect(MARGIN, sy + CALLOUT_RADIUS, CALLOUT_BAR_W, boxH - CALLOUT_RADIUS * 2, 'F');
-  writeLines(doc, lines, textX, sy + CALLOUT_PAD_Y + CALLOUT_BASELINE, CALLOUT_SIZE, false, INK, CALLOUT_LINE_H);
+  writeLines(doc, font, lines, textX, sy + CALLOUT_PAD_Y + CALLOUT_BASELINE, CALLOUT_SIZE, false, INK, CALLOUT_LINE_H);
   return sy + boxH + BLOCK_GAP;
 }

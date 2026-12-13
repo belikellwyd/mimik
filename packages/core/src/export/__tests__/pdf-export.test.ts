@@ -28,6 +28,18 @@ vi.mock('jspdf', () => {
       state.calls.push({ m, a });
     };
   class FakeDoc {
+    getFont = () => ({
+      metadata: {
+        cmap: {
+          unicode: {
+            codeMap: Object.fromEntries([
+              ...Array.from({ length: 0x300 }, (_, i) => [i, i]),
+              ...Array.from({ length: 0x100 }, (_, i) => [0x2000 + i, 0x2000 + i]),
+            ]),
+          },
+        },
+      },
+    });
     setFontSize = record('setFontSize');
     setFont = record('setFont');
     setTextColor = record('setTextColor');
@@ -39,6 +51,9 @@ vi.mock('jspdf', () => {
     rect = record('rect');
     roundedRect = record('roundedRect');
     setFillColor = record('setFillColor');
+    addFileToVFS = record('addFileToVFS');
+    addFont = record('addFont');
+    link = record('link');
 
     addImage(...a: unknown[]) {
       state.calls.push({ m: 'addImage', a });
@@ -60,7 +75,8 @@ vi.mock('jspdf', () => {
       return state.pages;
     }
 
-    splitTextToSize(text: string) {
+    splitTextToSize(text: string, maxWidth: number) {
+      state.calls.push({ m: 'splitTextToSize', a: [text, maxWidth] });
       return String(text).split('\n');
     }
 
@@ -235,6 +251,20 @@ describe('exportGuideAsPDF pagination', () => {
     const labels = texts().filter((t) => t.startsWith('export.step'));
     expect(labels.length).toBeGreaterThan(0);
     expect(labels.some((l) => l.startsWith('export.stepOf') || l.startsWith('export.stepsRange'))).toBe(true);
+  });
+
+  it('right-aligns page labels and reserves their measured width beside the title', async () => {
+    const steps = Array.from({ length: 4 }, (_, i) => makeStep(i));
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false, screenshots: false }));
+
+    const rangeCall = state.calls.find(
+      (c) => c.m === 'text' && String((c.a[0] as string[])[0]).startsWith('export.stepsRange'),
+    );
+    expect(rangeCall).toBeDefined();
+    expect(rangeCall!.a[3]).toMatchObject({ align: 'right' });
+    const titleSplit = state.calls.find((c) => c.m === 'splitTextToSize' && c.a[0] === guide.title);
+    const labelWidth = String((rangeCall!.a[0] as string[])[0]).length * 1.6;
+    expect(Number(titleSplit?.a[1]) + labelWidth).toBeLessThan(174);
   });
 });
 

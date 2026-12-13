@@ -11,6 +11,7 @@ vi.mock('@mimik/locales/zh-CN.yml', () => ({ default: {} }));
 vi.mock('@mimik/locales/ru.yml', () => ({ default: {} }));
 vi.mock('@mimik/locales/ja.yml', () => ({ default: {} }));
 vi.mock('@mimik/locales/ko.yml', () => ({ default: {} }));
+vi.mock('@mimik/locales/lv.yml', () => ({ default: { desktop: { trayQuit: 'Iziet no Mimik' } } }));
 vi.mock('@mimik/locales/zh-TW.yml', () => ({ default: {} }));
 
 import { mainI18n } from '../i18n';
@@ -25,5 +26,8 @@ describe('mainI18n', () => {
 
     mainI18n.setLocale('ja-JP');
     expect(mainI18n.t('desktop.trayQuit')).toBe('Quit Mimik');
+
+    mainI18n.setLocale('lv-LV');
+    expect(mainI18n.t('desktop.trayQuit')).toBe('Iziet no Mimik');
   });
 });

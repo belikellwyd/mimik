@@ -73,6 +73,10 @@ export async function exportGuideAsHTML(
   screenshots: Map<string, Screenshot>,
   options?: ExportOptions,
 ): Promise<string> {
+  let locale = 'en';
+  try {
+    locale = Intl.getCanonicalLocales(i18n.t('meta.locale'))[0] ?? locale;
+  } catch {}
   const opts = options ?? (await loadExportOptions());
   const brand = await loadBranding();
   const accent = brand.accent;
@@ -183,7 +187,7 @@ export async function exportGuideAsHTML(
   </header>`;
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${locale}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

@@ -18,7 +18,7 @@ describe('LanguageLabel', () => {
     expect(screen.getByText('settings.languageBeta')).toBeInTheDocument();
   });
 
-  it.each(['en', 'es', 'pt-BR', 'fr', 'de', 'ru', 'zh-CN'])('shows %s without a beta mark', (code) => {
+  it.each(['en', 'es', 'pt-BR', 'fr', 'de', 'lv', 'ru', 'zh-CN'])('shows %s without a beta mark', (code) => {
     vi.spyOn(i18n, 't').mockImplementation((key: string) => key);
     render(<LanguageLabel language={language(code)} />);
     expect(screen.getByText(language(code).label)).toBeInTheDocument();

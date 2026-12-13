@@ -28,7 +28,7 @@ describe('TranslationNotice', () => {
     expect(create).toHaveBeenCalledWith('https://github.com/westpoint-io/mimik/edit/dev/packages/locales/ja.yml');
   });
 
-  it.each(['en', 'es', 'pt-BR', 'de', 'fr', 'ru', 'zh-CN'])(
+  it.each(['en', 'es', 'pt-BR', 'de', 'fr', 'lv', 'ru', 'zh-CN'])(
     'stays out of the way in %s, which is out of beta',
     (locale) => {
       inLocale(locale);
