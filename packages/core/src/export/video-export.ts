@@ -1030,6 +1030,7 @@ export async function exportGuideAsVideo(
     codec: mp4 ? 'avc' : 'vp9',
     quality: QUALITY_HIGH,
     keyFrameInterval: KEY_FRAME_INTERVAL_SEC,
+    transform: { frameRate: FPS },
   });
   output.addVideoTrack(source);
 
