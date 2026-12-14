@@ -106,6 +106,18 @@ describe('ExportPreviewModal video preview', () => {
     expect(stepIdsPassedToVideo()).toEqual(steps.map((s) => s.id));
   });
 
+  it('uses the same cover option for the preview and downloaded video', async () => {
+    renderModal(2);
+    fireEvent.click(await screen.findByRole('button', { name: 'exportPreview.modeVideo' }));
+    await waitFor(() => expect(exportGuideAsVideo).toHaveBeenCalledTimes(1));
+
+    fireEvent.click(screen.getByRole('button', { name: 'exportPreview.download[exportMenu.video]' }));
+    await waitFor(() => expect(exportGuideAsVideo).toHaveBeenCalledTimes(2));
+
+    expect(exportGuideAsVideo.mock.calls[0]![3]).toMatchObject({ cover: true });
+    expect(exportGuideAsVideo.mock.calls[1]![3]).toMatchObject({ cover: true });
+  });
+
   it('waits for an explicit request before encoding a long guide', async () => {
     renderModal(30);
 

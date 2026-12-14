@@ -9,6 +9,10 @@ import {
 } from '@/core/export/options';
 
 describe('normaliseExportOptions', () => {
+  it('defaults video exports to 1080p', () => {
+    expect(DEFAULT_EXPORT_OPTIONS.resolution).toBe('1080p');
+  });
+
   it('returns the defaults for anything that is not an options object', () => {
     for (const value of [undefined, null, 'nope', 42, []]) {
       expect(normaliseExportOptions(value)).toEqual(DEFAULT_EXPORT_OPTIONS);

@@ -3,7 +3,9 @@ import { assetUrl } from '@mimik/core/env';
 import { exportGuideAsDOCX } from '@mimik/core/export/docx-export';
 import { exportGuideAsHTML } from '@mimik/core/export/html-export';
 import { exportGuideAsMarkdown } from '@mimik/core/export/markdown-export';
+import { DEFAULT_EXPORT_OPTIONS } from '@mimik/core/export/options';
 import { exportGuideAsPDF } from '@mimik/core/export/pdf-export';
+import { videoSeconds } from '@mimik/core/export/video-support';
 import { allScreenshotIds, getGuide, importGuide, permanentlyDeleteGuide } from '@mimik/core/guides/service';
 import { elementSource } from '@mimik/core/guides/types';
 import { resolveViewport } from '@mimik/core/screenshot/geometry';
@@ -131,13 +133,66 @@ window.mimik.onRequest('mimik:check:verify', async (payload) => {
       results.push({ name: 'video export', ok: true, detail: 'n/a — this build encodes no video' });
     } else {
       const { exportGuideAsVideo } = await import('@mimik/core/export/video-export');
-      const out = await exportGuideAsVideo(guide, steps, screenshots);
+      const out = await exportGuideAsVideo(guide, steps, screenshots, {
+        ...DEFAULT_EXPORT_OPTIONS,
+        cover: true,
+        voiceover: false,
+      });
       const mime = out.blob.type;
       results.push({
         name: 'video export',
         ok: out.blob.size > 0 && mime === `video/${out.extension}` && out.chapters.length === steps.length,
         detail: `${out.blob.size} bytes, ${mime}, .${out.extension}, ${out.chapters.length} chapter(s)`,
       });
+
+      const url = URL.createObjectURL(out.blob);
+      const video = document.createElement('video');
+      try {
+        await new Promise<void>((resolve, reject) => {
+          video.addEventListener('loadedmetadata', () => resolve(), { once: true });
+          video.addEventListener('error', () => reject(video.error ?? new Error('Video metadata failed to load')), {
+            once: true,
+          });
+          video.muted = true;
+          video.preload = 'auto';
+          video.src = url;
+        });
+
+        const cardPixelAt = async (time: number) => {
+          await new Promise<void>((resolve, reject) => {
+            video.addEventListener('seeked', () => resolve(), { once: true });
+            video.addEventListener('error', () => reject(video.error ?? new Error('Video seek failed')), {
+              once: true,
+            });
+            video.currentTime = time;
+          });
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          const context = canvas.getContext('2d');
+          if (!context) throw new Error('Video verification canvas unavailable');
+          context.drawImage(video, 0, 0);
+          return Array.from(context.getImageData(2, 2, 1, 1).data.slice(0, 3));
+        };
+
+        const opening = await cardPixelAt(1);
+        const ending = await cardPixelAt(video.duration - 1);
+        const card = [30, 27, 75];
+        const cardsVisible = [opening, ending].every((pixel) =>
+          pixel.every((value, index) => Math.abs(value - card[index]!) <= 16),
+        );
+        const expected = videoSeconds(out.chapters.length, true);
+        const fullHd = video.videoWidth === 1920 && video.videoHeight === 1080;
+        results.push({
+          name: 'video cover cards decode at their scheduled times',
+          ok: fullHd && cardsVisible && Math.abs(video.duration - expected) <= 2 / 30,
+          detail: `${video.videoWidth}x${video.videoHeight}, ${video.duration.toFixed(3)}s of ${expected.toFixed(3)}s, opening ${opening.join('/')}, end ${ending.join('/')}`,
+        });
+      } finally {
+        video.removeAttribute('src');
+        video.load();
+        URL.revokeObjectURL(url);
+      }
     }
   } catch (error) {
     results.push({

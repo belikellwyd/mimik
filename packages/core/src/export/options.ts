@@ -54,7 +54,7 @@ export const DEFAULT_EXPORT_OPTIONS: ExportOptions = {
   imageScale: 'medium',
   stepDescriptions: true,
   stepNumbers: false,
-  resolution: '720p',
+  resolution: '1080p',
   gifQuality: 'medium',
   bundleStripInputs: true,
   bundleUrls: 'path',

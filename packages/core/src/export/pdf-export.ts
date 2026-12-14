@@ -28,8 +28,6 @@ import { hexToRgb } from '@/core/screenshot/color';
 import { dominantRatio, resolveViewport } from '@/core/screenshot/geometry';
 import { renderScreenshot } from '@/core/screenshot/render';
 
-const JPEG_QUALITY = 0.85;
-
 const PAGE_W = 210;
 const PAGE_H = 297;
 const MARGIN = PAGE_MARGIN_MM;
@@ -144,7 +142,7 @@ export async function exportGuideAsPDF(
   options?: ExportOptions,
 ): Promise<Blob> {
   const opts = options ?? (await loadExportOptions());
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
   const font = await installPdfFont(doc);
   const actions = actionSteps(steps);
   const numbers = stepNumbers(steps);
@@ -313,7 +311,7 @@ export async function exportGuideAsPDF(
     const textOverhead = 6 + descLines.length * TEXT_LINE_H + 4;
     if (screenshot) {
       try {
-        const rendered = await renderScreenshot(screenshot, { format: 'image/jpeg', quality: JPEG_QUALITY });
+        const rendered = await renderScreenshot(screenshot, { format: 'image/png' });
         imgDataUrl = await blobToDataUrl(rendered);
         const viewport = resolveViewport(screenshot);
         const ratio = frameRatio ?? viewport.width / viewport.height;
@@ -377,7 +375,7 @@ export async function exportGuideAsPDF(
 
     let iy = uy + 4;
     if (imgDataUrl) {
-      doc.addImage(imgDataUrl, 'JPEG', TEXT_X + img.x, iy + img.y, img.width, img.height);
+      doc.addImage(imgDataUrl, 'PNG', TEXT_X + img.x, iy + img.y, img.width, img.height, undefined, 'SLOW');
       const altText = screenshot?.edits?.alt || i18n.t('export.stepLabel', [stepNum]);
       if (font.supports(altText)) {
         const altLines = splitFor(doc, font, altText, frame.width, 9, false);

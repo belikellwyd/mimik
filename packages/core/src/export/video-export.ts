@@ -77,7 +77,7 @@ const CURSOR_PRESS_SCALE = 0.86;
 const COVER_MARGIN = 96;
 const COVER_CELL_WIDTH = 300;
 
-const RENDER_OPTIONS = { format: 'image/webp', quality: 0.9 } as const;
+const RENDER_OPTIONS = { format: 'image/png' } as const;
 
 const BLOCK_BLUR = 'blur(24px)';
 const BLOCK_OVERSCAN = 1.12;
@@ -989,8 +989,8 @@ export async function exportGuideAsVideo(
     CanvasSource,
     Mp4OutputFormat,
     Output,
-    QUALITY_HIGH,
     QUALITY_MEDIUM,
+    Quality,
     WebMOutputFormat,
   } = await import('mediabunny');
 
@@ -1028,8 +1028,9 @@ export async function exportGuideAsVideo(
   });
   const source = new CanvasSource(canvas, {
     codec: mp4 ? 'avc' : 'vp9',
-    quality: QUALITY_HIGH,
+    quality: new Quality({ quality: 'very-high', bitrateMode: 'variable' }),
     keyFrameInterval: KEY_FRAME_INTERVAL_SEC,
+    transform: { frameRate: FPS },
   });
   output.addVideoTrack(source);
 

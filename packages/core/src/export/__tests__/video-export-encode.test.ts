@@ -15,6 +15,7 @@ const rec = vi.hoisted(() => ({
   buffer: true,
   audio: [] as { length: number }[],
   audioTracks: 0,
+  sourceConfig: null as null | Record<string, unknown>,
 }));
 
 const voice = vi.hoisted(() => ({
@@ -58,8 +59,10 @@ function fakeCtx() {
 }
 
 vi.mock('mediabunny', () => ({
-  QUALITY_HIGH: 'high',
   QUALITY_MEDIUM: 'medium',
+  Quality: class {
+    constructor(public options: Record<string, unknown>) {}
+  },
   AudioBufferSource: class {
     async add(buffer: { length: number }) {
       rec.audio.push(buffer);
@@ -73,6 +76,9 @@ vi.mock('mediabunny', () => ({
     }
   },
   CanvasSource: class {
+    constructor(_canvas: HTMLCanvasElement, config: Record<string, unknown>) {
+      rec.sourceConfig = config;
+    }
     async add(at: number, dur: number) {
       rec.added.push({ at, dur });
     }
@@ -204,6 +210,7 @@ beforeEach(() => {
   rec.buffer = true;
   rec.audio = [];
   rec.audioTracks = 0;
+  rec.sourceConfig = null;
   voice.codecs = ['aac', 'opus'];
   voice.settings = { voiceoverProvider: 'openai', voiceoverApiKeys: { openai: 'sk_test' } };
   voice.clips = new Map();
@@ -267,6 +274,25 @@ describe('exportGuideAsVideo guards', () => {
 });
 
 describe('exportGuideAsVideo output', () => {
+  it('normalises the encoded stream to the composition frame rate', async () => {
+    const steps = [makeStep(0)];
+    await exportGuideAsVideo(guide, steps, shotsFor(steps), opts({ cover: true }));
+
+    expect(rec.sourceConfig).toMatchObject({ transform: { frameRate: FPS } });
+  });
+
+  it('uses variable very-high quality without a fixed video bitrate', async () => {
+    const steps = [makeStep(0)];
+    await exportGuideAsVideo(guide, steps, shotsFor(steps), opts({ cover: false }));
+
+    expect(rec.sourceConfig).toMatchObject({
+      quality: { options: { quality: 'very-high', bitrateMode: 'variable' } },
+    });
+    expect(
+      (rec.sourceConfig?.quality as { options: Record<string, unknown> } | undefined)?.options ?? {},
+    ).not.toHaveProperty('bitrate');
+  });
+
   it('produces an mp4 when the container is available', async () => {
     const steps = [makeStep(0)];
     const result = await exportGuideAsVideo(guide, steps, shotsFor(steps), opts({ cover: false }));
@@ -457,6 +483,15 @@ describe('exportGuideAsVideo layers', () => {
     expect(vi.mocked(renderScreenshot).mock.calls[0]![1]).toMatchObject({ target: false });
   });
 
+  it('keeps screenshot pixels lossless before video encoding', async () => {
+    const steps = [makeStep(0)];
+    await exportGuideAsVideo(guide, steps, shotsFor(steps), opts({ cover: false }));
+
+    const renderOptions = vi.mocked(renderScreenshot).mock.calls[0]![1];
+    expect(renderOptions).toMatchObject({ format: 'image/png' });
+    expect(renderOptions).not.toHaveProperty('quality');
+  });
+
   it('drops step descriptions when the option is off', async () => {
     const steps = [makeStep(0)];
     await exportGuideAsVideo(guide, steps, shotsFor(steps), opts({ cover: false, stepDescriptions: false }));
@@ -632,6 +667,16 @@ describe('exportGuideAsVideo voiceover', () => {
     const stepTwoOpens = COVER_SECONDS + (toFrames(STEP_SECONDS) - 10) / FPS;
     expect(startsAt(coverClip)).toBeCloseTo(VOICE_LEAD_SEC, 4);
     expect(startsAt(secondStepClip)).toBeCloseTo(stepTwoOpens + VOICE_LEAD_SEC, 4);
+  });
+
+  it('passes a narrated opening card duration through to frame-rate normalisation', async () => {
+    voice.clips = new Map([[-1, clip(6)]]);
+    const steps = [makeStep(0)];
+    await exportGuideAsVideo(guide, steps, shotsFor(steps), opts({ cover: true, voiceover: true }));
+
+    const openingSeconds = VOICE_LEAD_SEC + 6 + VOICE_TAIL_SEC;
+    expect(rec.added[0]).toEqual({ at: 0, dur: openingSeconds });
+    expect(rec.added.find((sample) => sample.dur === 1 / FPS)?.at).toBeCloseTo(openingSeconds, 10);
   });
 
   it('exports a silent video when narration fails, instead of failing the export', async () => {

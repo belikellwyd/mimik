@@ -28,6 +28,10 @@ vi.mock('jspdf', () => {
       state.calls.push({ m, a });
     };
   class FakeDoc {
+    constructor(options: Record<string, unknown>) {
+      state.calls.push({ m: 'constructor', a: [options] });
+    }
+
     getFont = () => ({
       metadata: {
         cmap: {
@@ -92,7 +96,7 @@ vi.mock('jspdf', () => {
 });
 
 vi.mock('@/core/screenshot/render', () => ({
-  renderScreenshot: vi.fn(async () => new Blob(['jpeg'])),
+  renderScreenshot: vi.fn(async () => new Blob(['png'])),
 }));
 
 vi.mock('@/core/export/branding', async () => {
@@ -102,7 +106,7 @@ vi.mock('@/core/export/branding', async () => {
 
 vi.mock('@/core/export/utils', async () => {
   const actual = await vi.importActual<typeof import('@/core/export/utils')>('@/core/export/utils');
-  return { ...actual, blobToDataUrl: vi.fn(async () => 'data:image/jpeg;base64,AAA') };
+  return { ...actual, blobToDataUrl: vi.fn(async () => 'data:image/png;base64,AAA') };
 });
 
 const { exportGuideAsPDF } = await import('@/core/export/pdf-export');
@@ -162,10 +166,16 @@ beforeEach(() => {
   state.current = 1;
   branding.value = { logo: null, footer: '', attribution: false, accent: '#4F46E5', custom: false };
   vi.mocked(renderScreenshot).mockClear();
-  vi.mocked(renderScreenshot).mockResolvedValue(new Blob(['jpeg']));
+  vi.mocked(renderScreenshot).mockResolvedValue(new Blob(['png']));
 });
 
 describe('exportGuideAsPDF', () => {
+  it('compresses PDF streams losslessly', async () => {
+    await exportGuideAsPDF(guide, [], new Map(), opts({ cover: false }));
+
+    expect(state.calls.find((call) => call.m === 'constructor')?.a[0]).toMatchObject({ compress: true });
+  });
+
   it('returns a blob', async () => {
     const steps = [makeStep(0)];
     await expect(exportGuideAsPDF(guide, steps, shotsFor(steps), opts())).resolves.toBeInstanceOf(Blob);
@@ -285,11 +295,14 @@ describe('exportGuideAsPDF screenshots', () => {
     expect(count('addImage')).toBe(0);
   });
 
-  it('renders as jpeg so the pdf stays small', async () => {
+  it('renders and embeds screenshots as lossless png', async () => {
     const steps = [makeStep(0)];
     await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false }));
 
-    expect(vi.mocked(renderScreenshot).mock.calls[0]![1]).toMatchObject({ format: 'image/jpeg' });
+    expect(vi.mocked(renderScreenshot).mock.calls[0]![1]).toEqual({ format: 'image/png' });
+    const imageCall = state.calls.find((call) => call.m === 'addImage');
+    expect(imageCall?.a[1]).toBe('PNG');
+    expect(imageCall?.a[7]).toBe('SLOW');
   });
 
   it('still writes the step when its screenshot fails to render', async () => {
